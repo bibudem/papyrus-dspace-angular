@@ -17,7 +17,6 @@ import { BrowseByComponent } from './app/shared/browse-by/browse-by.component';
 import { ComcolPageBrowseByComponent } from './app/shared/comcol/comcol-page-browse-by/comcol-page-browse-by.component';
 import { SearchComponent } from './app/shared/search/search.component';
 import { SearchFiltersComponent } from './app/shared/search/search-filters/search-filters.component';
-import { SearchSettingsComponent } from './app/shared/search/search-settings/search-settings.component';
 
 /**
  * Thème "annuaires" (annuaire des chercheurs UdeM), étend "montreal".
@@ -41,7 +40,6 @@ const DECLARATIONS = [
   CommunityPageComponent,
   SearchComponent,
   SearchFiltersComponent,
-  SearchSettingsComponent,
   ComcolPageBrowseByComponent,
   ConfigurationSearchPageComponent,
 ];
