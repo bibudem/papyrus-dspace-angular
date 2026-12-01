@@ -41,26 +41,19 @@
         </ds-thumbnail>
       </ds-metadata-field-wrapper>
 
-      <div class="mt-3">
-        <ds-generic-item-page-field [item]="object"
-          [fields]="['person.jobTitle']"
-          [label]="'person.page.jobtitle'">
-        </ds-generic-item-page-field>
-        @if (emails.length > 0) {
-          <ds-metadata-field-wrapper [label]="'person.page.email' | translate">
-            @for (email of emails; track email; let last = $last) {
-              <a class="dont-break-out" [href]="'mailto:' + email">{{ email }}</a>
-              @if (!last) {
-                <br>
-              }
-            }
-          </ds-metadata-field-wrapper>
-        }
-      </div>
+      <!-- Sous la photo quand la colonne de droite a des expertises, sinon en haut de celle-ci -->
+      @if (expertises.length > 0) {
+        <div class="mt-3">
+          <ng-container *ngTemplateOutlet="contactFields"></ng-container>
+        </div>
+      }
 
     </div>
 
     <div class="col-12 col-md-8">
+      @if (expertises.length === 0) {
+        <ng-container *ngTemplateOutlet="contactFields"></ng-container>
+      }
       <!-- Texte simple : pas de lien vers l'index de parcours des expertises. -->
       @if (expertises.length > 0) {
         <ds-metadata-field-wrapper [label]="'papyrus.person.page.discipline' | translate">
@@ -84,6 +77,26 @@
     </div>
 
   </div>
+
+  <!-- Fonction et courriel masqués pour un profil inactif -->
+  <ng-template #contactFields>
+    @if (!isInactive) {
+      <ds-generic-item-page-field [item]="object"
+        [fields]="['person.jobTitle']"
+        [label]="'person.page.jobtitle'">
+      </ds-generic-item-page-field>
+    }
+    @if (!isInactive && emails.length > 0) {
+      <ds-metadata-field-wrapper [label]="'person.page.email' | translate">
+        @for (email of emails; track email; let last = $last) {
+          <a class="dont-break-out" [href]="'mailto:' + email">{{ email }}</a>
+          @if (!last) {
+            <br>
+          }
+        }
+      </ds-metadata-field-wrapper>
+    }
+  </ng-template>
 
   <!-- Onglets sur toute la largeur, sous l'en-tête en deux colonnes. -->
   <div class="person-tabs mt-4 mb-5">

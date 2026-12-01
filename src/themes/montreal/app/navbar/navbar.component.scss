@@ -76,11 +76,11 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 
   overflow: hidden;
-  @include media-breakpoint-down(sm) {
+  @include media-breakpoint-down(lg) {
     border: 0;
     background-color: var(--ds-expandable-navbar-bg);
   }
-  @include media-breakpoint-up(md) {
+  @include media-breakpoint-up(lg) {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     background-color: var(--ds-navbar-dropdown-bg);
@@ -108,19 +108,9 @@
 nav {
   min-height: var(--ds-header-height);
 
-  @include media-breakpoint-up(md) {
+  // Hauteur fixe pour le bandeau seulement ; le menu mobile va jusqu'à 991 px.
+  @include media-breakpoint-up(lg) {
     height: var(--ds-header-height);
-  }
-
-  // Tablette : les entrées du menu ne tiennent pas sur une ligne ; deux lignes plutôt qu'un débordement à droite.
-  @include media-breakpoint-only(md) {
-    height: auto;
-  }
-}
-
-@include media-breakpoint-only(md) {
-  .navbar-navigation {
-    flex-wrap: wrap;
   }
 }
 
@@ -131,8 +121,8 @@ nav {
     height: 100%;
   }
 
-  // Mobile (< 768 px, menu replié) : le sous-menu (ex. « Parcourir Papyrus ») se déplie sous son titre, et non à côté.
-  @include media-breakpoint-down(md) {
+  // Menu mobile (< 992 px) : le sous-menu (ex. « Parcourir ») se déplie sous son titre, et non à côté.
+  @include media-breakpoint-down(lg) {
     .ds-menu-item-wrapper {
       flex-direction: column;
       align-items: flex-start;

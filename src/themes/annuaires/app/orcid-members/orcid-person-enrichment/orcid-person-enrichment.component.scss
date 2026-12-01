@@ -19,16 +19,18 @@
   margin-top: 0.5rem;
 }
 
-// Lignes de l'en-tête (profil ORCID, sites web) présentées en liste à puces carrées
+// Lignes de l'en-tête (profil ORCID, sites web) en liste à puces carrées, puce sur la première ligne
 .oe-header .oe-id-row {
+  position: relative;
   padding-left: 1rem;
 
   &::before {
     content: '';
-    flex-shrink: 0;
+    position: absolute;
+    left: 0;
+    top: 0.6em;
     width: 0.375rem;
     height: 0.375rem;
-    margin-right: 0.25rem;
     border-radius: 1px;
     background-color: $greensecondary;
   }

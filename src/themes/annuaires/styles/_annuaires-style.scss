@@ -60,9 +60,15 @@ ds-community-page-sub-collection-list .pagination-info {
 
 // ── Page communauté ──
 // En-tête décollé du bandeau ; scopé à .comcol-header car .me-auto est trop générique.
+// Sans décalage sur téléphone : le texte garde la marge de la page.
 .comcol-header.me-auto {
   margin-top: 2.5rem;
   margin-left: -10px;
+
+  @media (max-width: 767.98px) {
+    margin-top: 1.5rem;
+    margin-left: 0;
+  }
 }
 
 // ── Profil inactif (liste et fiche) ──

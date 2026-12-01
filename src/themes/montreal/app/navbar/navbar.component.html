@@ -1,5 +1,5 @@
-<nav [ngClass]="{'open': !(menuCollapsed | async)}" [@slideMobileNav]="!(windowService.isXsOrSm() | async) ? 'default' : ((menuCollapsed | async) ? 'collapsed' : 'expanded')"
-     class="navbar navbar-light navbar-expand-md p-md-0 navbar-container bg-papyrus-menu" role="navigation" [attr.aria-label]="'nav.main.description' | translate">
+<nav [ngClass]="{'open': (menuCollapsed | async) === false}" [@slideMobileNav]="(isMobile$ | async) !== true ? 'default' : ((menuCollapsed | async) ? 'collapsed' : 'expanded')"
+     class="navbar navbar-light navbar-expand-lg p-lg-0 navbar-container bg-papyrus-menu" role="navigation" [attr.aria-label]="'nav.main.description' | translate">
   <div class="container h-100 mt-2 p-2">
     <div id="collapsingNav" class="w-100 h-100">
       <ul class="navbar-nav navbar-navigation mr-auto shadow-none mb-lg-0 h-100 nav-udem">
@@ -10,8 +10,8 @@
         <!-- Déposer -->
         <li class="nav-item dropdown mt-1"
             [class.show]="isDropdownOpen"
-            (mouseenter)="toggleDropdown(true)"
-            (mouseleave)="toggleDropdown(false)">
+            (pointerenter)="onDropdownHover($event, true)"
+            (pointerleave)="onDropdownHover($event, false)">
           <a class="ds-menu-item dropdown-toggle"
              href="#"
              (click)="toggleDropdown(); $event.preventDefault()"

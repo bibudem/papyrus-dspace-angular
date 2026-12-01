@@ -1,6 +1,7 @@
 import {
   AsyncPipe,
   isPlatformBrowser,
+  NgTemplateOutlet,
 } from '@angular/common';
 import {
   Component,
@@ -141,6 +142,7 @@ interface ProfileView extends ProfileContent {
     GenericItemPageFieldComponent,
     ItemPageUriFieldComponent,
     MetadataFieldWrapperComponent,
+    NgTemplateOutlet,
     OrcidPersonEnrichmentComponent,
     PersonFundingsComponent,
     RelatedItemsComponent,

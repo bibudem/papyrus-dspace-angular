@@ -1,15 +1,19 @@
 import {
   AsyncPipe,
   NgClass,
-  NgIf
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { ThemedHeaderComponent } from '../../../../app/header/themed-header.component';
 import { HeaderNavbarWrapperComponent as BaseComponent } from '../../../../app/header-nav-wrapper/header-navbar-wrapper.component';
 import { ThemedNavbarComponent } from '../../../../app/navbar/themed-navbar.component';
-import { TranslateModule } from '@ngx-translate/core';
 import { slideMobileNav } from '../../../../app/shared/animations/slide';
+import { WidthCategory } from '../../../../app/shared/host-window.service';
+import { MenuService } from '../../../../app/shared/menu/menu.service';
 
 /**
  * This component represents a wrapper for the horizontal navbar and the header
@@ -19,8 +23,21 @@ import { slideMobileNav } from '../../../../app/shared/animations/slide';
   styleUrls: ['header-navbar-wrapper.component.scss'],
   templateUrl: 'header-navbar-wrapper.component.html',
   animations: [slideMobileNav],
-  standalone: true,
-  imports: [NgClass, ThemedHeaderComponent, ThemedNavbarComponent, AsyncPipe, TranslateModule, NgIf],
+  imports: [
+    AsyncPipe,
+    NgClass,
+    ThemedHeaderComponent,
+    ThemedNavbarComponent,
+    TranslateModule,
+  ],
 })
 export class HeaderNavbarWrapperComponent extends BaseComponent {
+  /** Version mobile jusqu'à 991 px, comme l'en-tête et le menu. */
+  maxMobileWidth = WidthCategory.MD;
+
+  private readonly navMenuService = inject(MenuService);
+
+  collapseMenu(): void {
+    this.navMenuService.collapseMenu(this.menuID);
+  }
 }

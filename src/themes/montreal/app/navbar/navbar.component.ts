@@ -20,6 +20,7 @@ import { ThemedUserMenuComponent } from 'src/app/shared/auth-nav-menu/user-menu/
 
 import { NavbarComponent as BaseComponent } from '../../../../app/navbar/navbar.component';
 import { slideMobileNav } from '../../../../app/shared/animations/slide';
+import { WidthCategory } from '../../../../app/shared/host-window.service';
 import { MenuSection } from '../../../../app/shared/menu/menu-section.model';
 import { APP_CONFIG } from '../../../../config/app-config.interface';
 import { getDirectoryRoute } from '../shared/directory-route';
@@ -52,6 +53,9 @@ import {
 export class NavbarComponent extends BaseComponent implements OnInit {
   isDropdownOpen = false;
 
+  /** Version mobile jusqu'à 991 px, comme l'en-tête. */
+  maxMobileWidth = WidthCategory.MD;
+
   readonly directoryRoute: string | null = getDirectoryRoute(inject(APP_CONFIG));
 
   /**
@@ -75,11 +79,14 @@ export class NavbarComponent extends BaseComponent implements OnInit {
     );
   }
 
-  toggleDropdown(state?: boolean): void {
-    if (state !== undefined) {
-      this.isDropdownOpen = state;
-    } else {
-      this.isDropdownOpen = !this.isDropdownOpen;
+  /** Survol à la souris seulement : au toucher, le survol simulé annulerait le clic. */
+  onDropdownHover(event: PointerEvent, open: boolean): void {
+    if (event.pointerType === 'mouse') {
+      this.isDropdownOpen = open;
     }
+  }
+
+  toggleDropdown(): void {
+    this.isDropdownOpen = !this.isDropdownOpen;
   }
 }

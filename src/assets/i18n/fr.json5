@@ -4637,6 +4637,10 @@
 
   "search.filters.applied.f.isOrgUnitOfPerson": "Unité académique",
 
+  "search.filters.applied.f.isAuthorOfPublication": "Auteur.e",
+
+  "search.filters.applied.f.isAdvisorOfPublication": "Direction de recherche",
+
   "search.filters.applied.f.birthDate.max": "Date de naissance (fin de l'intervalle)",
 
   "search.filters.applied.f.birthDate.min": "Date de naissance (début de l'intervalle)",

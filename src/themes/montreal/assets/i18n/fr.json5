@@ -1480,6 +1480,8 @@
   "search.filters.applied.f.queue_status": "Statut de la file d'attente",
   "search.filters.applied.f.relateditem": "Items liés",
   "search.filters.applied.f.isOrgUnitOfPerson": "Unité académique",
+  "search.filters.applied.f.isAuthorOfPublication": "Auteur.e",
+  "search.filters.applied.f.isAdvisorOfPublication": "Direction de recherche",
   "search.filters.coar_notify_type.coar-notify:EndorsementAction": "Action d'approbation",
   "search.filters.coar_notify_type.coar-notify:EndorsementAction,authority": "Action d'approbation",
   "search.filters.coar_notify_type.coar-notify:IngestAction": "Action d'ingestion",

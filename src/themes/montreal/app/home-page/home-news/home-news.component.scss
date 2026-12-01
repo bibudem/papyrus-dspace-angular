@@ -40,3 +40,60 @@
     filter: brightness(0.7);
   }
 }
+
+// Téléphone : images au-dessus du texte, description abrégée
+@include media-breakpoint-down(md) {
+  .news-images {
+    margin-bottom: 1.5rem;
+
+    .main-image {
+      margin-bottom: 0 !important;
+
+      img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+    }
+
+    .secondary-image {
+      top: auto;
+      bottom: -1rem;
+      left: auto;
+      right: 0.75rem;
+      width: 38%;
+      transform: none;
+      border-width: 6px;
+    }
+  }
+
+  .news-description:not(.is-expanded) {
+    .section-description:first-child {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-description-more {
+      display: none;
+    }
+  }
+}
+
+.news-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}

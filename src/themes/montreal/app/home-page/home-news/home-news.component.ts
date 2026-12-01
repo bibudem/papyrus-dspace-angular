@@ -23,4 +23,7 @@ import { getDirectoryRoute } from '../../shared/directory-route';
 })
 export class HomeNewsComponent extends BaseComponent {
   readonly directoryRoute: string | null = getDirectoryRoute(inject(APP_CONFIG));
+
+  /** Description dépliée sur téléphone */
+  expanded = false;
 }

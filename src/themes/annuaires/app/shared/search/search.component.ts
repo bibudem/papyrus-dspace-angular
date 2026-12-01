@@ -24,14 +24,12 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
-import { APP_CONFIG } from '../../../../../config/app-config.interface';
-import { getDirectoryUuid } from '../../../../montreal/app/shared/directory-route';
 import { DefaultSortSearchConfigurationService } from '../../search-page/default-sort-search-configuration.service';
 import { isOrgUnitCollection } from '../org-unit-collection';
 
 export const ANNUAIRES_SEARCH_PLACEHOLDER = 'papyrus.annuaires.search-form.placeholder';
 
-/** Tris proposés dans la recherche de la communauté du Répertoire : pertinence et nom de famille. */
+/** Tris proposés dans les listes de profs du Répertoire : pertinence et nom de famille. */
 const DIRECTORY_SORT_FIELDS = ['score', 'person.familyName'];
 
 /**
@@ -70,8 +68,6 @@ export class SearchComponent extends BaseComponent implements OnInit, DoCheck {
   private readonly dsoService = inject(DSpaceObjectDataService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  private readonly directoryUuid = getDirectoryUuid(inject(APP_CONFIG));
-
   private checkedScope: string;
 
   ngOnInit(): void {
@@ -81,8 +77,8 @@ export class SearchComponent extends BaseComponent implements OnInit, DoCheck {
       this.searchFormPlaceholder = ANNUAIRES_SEARCH_PLACEHOLDER;
     }
     if (this.searchConfigService instanceof DefaultSortSearchConfigurationService) {
-      this.searchConfigService.allowedSortFields = () =>
-        this.scope && this.scope === this.directoryUuid ? DIRECTORY_SORT_FIELDS : null;
+      // Toutes les recherches du thème (communauté et collections), sauf la liste des unités académiques
+      this.searchConfigService.allowedSortFields = () => this.simpleList ? null : DIRECTORY_SORT_FIELDS;
     }
     super.ngOnInit();
   }

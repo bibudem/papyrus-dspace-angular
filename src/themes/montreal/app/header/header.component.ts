@@ -14,6 +14,7 @@ import { HeaderComponent as BaseComponent } from '../../../../app/header/header.
 import { ThemedNavbarComponent } from '../../../../app/navbar/themed-navbar.component';
 import { ThemedSearchNavbarComponent } from '../../../../app/search-navbar/themed-search-navbar.component';
 import { ThemedAuthNavMenuComponent } from '../../../../app/shared/auth-nav-menu/themed-auth-nav-menu.component';
+import { WidthCategory } from '../../../../app/shared/host-window.service';
 import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-navbar/impersonate-navbar.component';
 
 /**
@@ -39,6 +40,9 @@ import { ImpersonateNavbarComponent } from '../../../../app/shared/impersonate-n
 })
 export class HeaderComponent extends BaseComponent implements OnInit {
   public isNavBarCollapsed$: Observable<boolean>;
+
+  /** Version mobile (menu hamburger) jusqu'à 991 px : en dessous, le menu ne tient pas sur une ligne. */
+  maxMobileWidth = WidthCategory.MD;
 
   ngOnInit() {
     super.ngOnInit();

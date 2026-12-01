@@ -64,8 +64,18 @@ $phone-max: 575.98px;
       var(--annuaire-banner-image);
     background-position: 62% 35%;
 
+    // Même marge latérale que le contenu de la page
     &__inner {
-      padding: 1.25rem 1rem;
+      padding: 1.25rem 0.75rem;
+    }
+
+    &__title {
+      margin-left: 0;
+    }
+
+    .nav-breadcrumb .container {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
     }
   }
 

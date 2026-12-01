@@ -8,17 +8,30 @@
     position: relative; // required by the mobile collapsible navbar
     border-bottom: var(--ds-header-navbar-border-bottom-style); // gets covered by mobile navbar wrapper, when open
 
+    // Voile sous le menu mobile ouvert ; un toucher le referme.
+    .mobile-navbar-backdrop {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      z-index: calc(var(--ds-nav-z-index, 1000) - 1);
+      background-color: rgba(1, 40, 42, 0.45);
+    }
+
     div#mobile-navbar-wrapper {
       width: 100%;
-      background-color: var(--ds-expandable-navbar-bg);
+      background-color: #eef4f7; // même fond que le menu sur grand écran
       position: absolute;
-      z-index: var(--ds-nav-z-index);
+      // Valeur de repli : --ds-nav-z-index n'est pas défini dans ce thème.
+      z-index: var(--ds-nav-z-index, 1000);
       overflow: hidden;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
 
+      // Hauteur du contenu, plutôt que tout l'écran
       nav#collapsible-mobile-navbar {
-        // Following parameters are changed by slideMobileNav animation
-        min-height: var(--ds-expandable-navbar-height);
         height: auto;
+        padding-bottom: 0.5rem;
         border-bottom: var(--ds-header-navbar-border-bottom-style);
       }
     }
@@ -79,6 +92,71 @@
 
       border-top: var(--ds-expandable-navbar-border-top-style);
       padding-top: var(--ds-expandable-navbar-padding-top);
+
+      // Téléphone : une seule liste à plat, sans cadres imbriqués
+      .navbar-container {
+        background: transparent;
+        min-height: 0;
+        height: auto;
+
+        > .container {
+          max-width: none;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+      }
+
+      .navbar-navigation > * {
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(1, 40, 42, 0.08);
+
+        &:last-child {
+          border-bottom: 0;
+        }
+      }
+
+      .nav-udem a {
+        margin-right: 0 !important;
+      }
+
+      // Entrées DSpace et entrées du thème alignées, même hauteur
+      .navbar-navigation > * {
+        .ds-menu-item-wrapper {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+
+        a.ds-menu-item,
+        .ds-menu-toggler-wrapper {
+          margin: 0 !important;
+          padding: 0.7rem 0 !important;
+        }
+
+        // Titre de « Parcourir » sans la marge de l'élément texte natif
+        .ds-menu-toggler-wrapper .ds-menu-item {
+          padding: 0 !important;
+        }
+      }
+
+      // Sous-menus (Parcourir, Déposer) : liste en retrait sous leur titre
+      .dropdown-menu.show {
+        position: static !important;
+        max-height: none;
+        margin: 0 0 0.5rem 0.25rem !important;
+        padding: 0 0 0 0.75rem !important;
+        border: 0;
+        border-left: 2px solid rgba(4, 105, 108, 0.3);
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+        transform: none;
+
+        .ds-menu-item,
+        .dropdown-item {
+          padding: 0.4rem 0 !important;
+          white-space: normal;
+        }
+      }
 
       #main-site-navigation {
         a#papyrus-signature {

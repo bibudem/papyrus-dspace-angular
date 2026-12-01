@@ -2,7 +2,10 @@ import {
   AsyncPipe,
   NgComponentOutlet,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
 import {
   RouterLink,
   RouterLinkActive,
@@ -11,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { ExpandableNavbarSectionComponent as BaseComponent } from '../../../../../app/navbar/expandable-navbar-section/expandable-navbar-section.component';
 import { slide } from '../../../../../app/shared/animations/slide';
+import { WidthCategory } from '../../../../../app/shared/host-window.service';
 import { HoverOutsideDirective } from '../../../../../app/shared/utils/hover-outside.directive';
 import {
   BROWSE_SECTION_TEXT,
@@ -35,9 +39,15 @@ import {
     TranslateModule,
   ],
 })
-export class ExpandableNavbarSectionComponent extends BaseComponent {
+export class ExpandableNavbarSectionComponent extends BaseComponent implements OnInit {
 
   readonly communityListText = COMMUNITY_LIST_SECTION_TEXT;
+
+  ngOnInit(): void {
+    // Ouverture au toucher plutôt qu'au survol jusqu'à 991 px, comme le menu
+    this.isMobile$ = this.windowService.isUpTo(WidthCategory.MD);
+    super.ngOnInit();
+  }
 
   get isBrowseSection(): boolean {
     return getSectionText(this.section) === BROWSE_SECTION_TEXT;

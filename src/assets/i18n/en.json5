@@ -4643,6 +4643,10 @@
 
   "search.filters.applied.f.isOrgUnitOfPerson": "Academic Unit",
 
+  "search.filters.applied.f.isAuthorOfPublication": "Author",
+
+  "search.filters.applied.f.isAdvisorOfPublication": "Research supervision",
+
   "search.filters.applied.f.birthDate.max": "End birth date",
 
   "search.filters.applied.f.birthDate.min": "Start birth date",
