@@ -8,8 +8,8 @@
       </a>
 
       <!-- ≥ 1400 px : menu entre le logo et la recherche -->
-      @if (isWideScreen$ | async) {
-        <ds-navbar class="header-inline-navbar flex-grow-1"></ds-navbar>
+      @if ((isMobile$ | async) !== true) {
+        <ds-navbar class="header-inline-navbar flex-grow-1 d-none d-xxl-block"></ds-navbar>
       }
 
       <nav role="navigation" [attr.aria-label]="'nav.user.description' | translate" class="navbar navbar-light navbar-expand-md flex-shrink-0 px-0 navbar-right-bib">
@@ -31,7 +31,7 @@
     </div>
   </div>
   <!-- 768–1399 px : menu sous l'en-tête -->
-  @if ((isMobile$ | async) === false && (isWideScreen$ | async) === false) {
-    <ds-navbar></ds-navbar>
+  @if ((isMobile$ | async) !== true) {
+    <ds-navbar class="d-none d-md-block d-xxl-none"></ds-navbar>
   }
 </header>

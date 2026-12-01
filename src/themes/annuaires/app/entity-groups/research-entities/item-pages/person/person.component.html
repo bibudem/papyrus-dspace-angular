@@ -9,7 +9,10 @@
 
   <!-- Prof inactif : message à la place de l'unité d'affiliation -->
   @if (isInactive) {
-    <p class="person-status annuaires-inactive-status">{{ 'papyrus.directory.inactive' | translate }}</p>
+    <p class="person-status annuaires-inactive-status">
+      <i class="fas fa-exclamation-triangle person-status-icon" aria-hidden="true"></i>
+      {{ 'papyrus.directory.inactive' | translate }}
+    </p>
   } @else {
     <ds-related-items
       class="d-block person-affiliation"
@@ -130,7 +133,9 @@
         }
       </section>
     } @else {
-      <ds-loading [showMessage]="false"></ds-loading>
+      <div class="profile-loading">
+        <ds-loading [showMessage]="false"></ds-loading>
+      </div>
     }
 
   </div>

@@ -59,7 +59,8 @@ export class ResultsScrollService {
     this.previousUrl = url;
 
     // Seulement quand les paramètres changent sur la même page, et sans ancre (gérée par le routeur).
-    if (this.path(previousUrl) !== this.path(url) || event.anchor) {
+    // URL identique : première navigation au chargement de la page, la position ne doit pas bouger.
+    if (previousUrl === url || this.path(previousUrl) !== this.path(url) || event.anchor) {
       return;
     }
     // Cet abonné passe avant celui du routeur, qui remonte ensuite la page en haut dans la même tâche :

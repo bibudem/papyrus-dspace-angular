@@ -227,9 +227,17 @@ $inactive-orange: #b54708;
 // ── Fiche Person ──
 // Mention de profil inactif, à la place et à la taille du lien de l'unité.
 .person-page .person-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 0;
   font-size: 1.25rem;
   line-height: 1.2;
+
+  .person-status-icon {
+    font-size: 0.85em;
+    color: $inactive-orange;
+  }
 }
 
 // Affiliation collée au reste de la fiche. !important : les styles du composant DSpace passent après ce fichier.
@@ -364,6 +372,11 @@ $inactive-orange: #b54708;
 // sinon la page raccourcit et le navigateur la fait remonter.
 .profile-panel ds-tabbed-related-entities-search .tab-content {
   min-height: 100vh;
+}
+
+// Hauteur réservée aux onglets pendant le chargement : le pied de page ne remonte pas puis redescend.
+.profile-loading {
+  min-height: 50vh;
 }
 
 .profile-panel:focus-visible {
