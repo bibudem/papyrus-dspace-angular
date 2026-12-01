@@ -3,10 +3,11 @@
   <div class="container h-100 mt-2 p-2">
     <div id="collapsingNav" class="w-100 h-100">
       <ul class="navbar-nav navbar-navigation mr-auto shadow-none mb-lg-0 h-100 nav-udem">
-        <ng-container *ngFor="let section of (sections | async)">
+        <!-- Parcourir -->
+        @for (section of browseSections$ | async; track section.id) {
           <ng-container *ngComponentOutlet="(sectionMap$ | async).get(section.id)?.component; injector: (sectionMap$ | async).get(section.id)?.injector;"></ng-container>
-        </ng-container>
-        <!-- Menu principal "Déposer dans Papyrus" -->
+        }
+        <!-- Déposer -->
         <li class="nav-item dropdown mt-1"
             [class.show]="isDropdownOpen"
             (mouseenter)="toggleDropdown(true)"
@@ -30,7 +31,19 @@
             </a>
           </div>
         </li>
-        <!-- Ajout du menu bib -->
+        <!-- Statistiques -->
+        @for (section of otherSections$ | async; track section.id) {
+          <ng-container *ngComponentOutlet="(sectionMap$ | async).get(section.id)?.component; injector: (sectionMap$ | async).get(section.id)?.injector;"></ng-container>
+        }
+        <!-- Répertoire des professeur·es -->
+        @if (directoryRoute) {
+          <li class="mt-1">
+            <a class="ds-menu-item" [routerLink]="directoryRoute" routerLinkActive="active">
+              {{ 'papyrus.menu.principale.repertoire' | translate }}
+            </a>
+          </li>
+        }
+        <!-- À propos -->
         <li class="mt-1" >
           <a class="ds-menu-item " href="https://boite-outils.bib.umontreal.ca/trouver-evaluer/depot-institutionnel-papyrus" target="_blank">
             {{ 'papyrus.menu.principale.a_propos' | translate }}

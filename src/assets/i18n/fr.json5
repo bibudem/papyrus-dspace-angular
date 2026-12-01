@@ -3480,7 +3480,7 @@
 
   "menu.section.browse_community_by_title": "Titre",
 
-  "menu.section.browse_global": "Parcourir Papyrus",
+  "menu.section.browse_global": "Parcourir",
 
   "menu.section.browse_global_by_author": "Autrices et auteurs",
 
@@ -7449,7 +7449,7 @@
 
   "papyrus.home.new.titre": "Papyrus : Donnez une nouvelle portée à vos travaux",
 
-  "papyrus.home.new.description": "Papyrus est le dépôt institutionnel de l’Université de Montréal. On y retrouve, en libre accès, les thèses et mémoires déposés à l’UdeM, ainsi que des travaux de recherche de la communauté universitaire (articles de revues savantes, chapitres de livres, etc.). Il s’agit de la plateforme de conservation et de diffusion de la production savante de l’UdeM. <br> Contribuez à la production savante de l’UdeM en déposant vos publications et travaux universitaires dans Papyrus.",
+  "papyrus.home.new.description": "Papyrus est le dépôt institutionnel de l’Université de Montréal. Il s’agit de la plateforme de conservation et de diffusion en libre accès de la production savante de l’UdeM, dont les thèses et mémoires, ainsi que des publications et travaux de recherche (articles de revues savantes, chapitres de livres, etc.). En y déposant vos travaux, vous augmentez leur rayonnement et en facilitez l’accès pérenne.",
 
   "papyrus.home.new.bouton": "Connectez-vous",
 
@@ -7609,7 +7609,9 @@
 
   "papyrus.menu.principale.info": "Infos",
 
-  "papyrus.menu.principale.a_propos": "À propos de Papyrus",
+  "papyrus.menu.principale.a_propos": "À propos",
+
+  "papyrus.menu.principale.repertoire": "Répertoire des professeur·es",
 
   "papyrus.footer.liens.lyrasis": "LYRASIS",
 
@@ -7617,7 +7619,7 @@
 
   "papyrus.menu.principale.a_propos_papyrus": "À propos de Papyrus",
 
-  "papyrus.menu.principale.deposer": "Déposer dans Papyrus",
+  "papyrus.menu.principale.deposer": "Déposer",
 
   "papyrus.menu.principale.articles_publications": "Articles et publications",
 
@@ -7626,6 +7628,10 @@
   "papyrus.bouton.principale.articles_publications": "Partager vos articles",
 
   "papyrus.bouton.principale.theses_memoires": "Soumettre un travail académique",
+
+  "papyrus.bouton.principale.repertoire": "Parcourir le Répertoire",
+
+  "papyrus.home.repertoire.description": "Papyrus met aussi en valeur l’expertise à l’Université de Montréal dans le Répertoire des professeures et professeurs, alimenté entre autres par ORCID.",
 
   "submission.sections.papyrus-TME.page-03": "Demande de délai de diffusion (Embargo)",
 

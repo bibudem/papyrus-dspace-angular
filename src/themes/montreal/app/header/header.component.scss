@@ -47,4 +47,60 @@
     }
   }
 
+  .header-bar {
+    padding-bottom: 0.5rem;
+  }
+
+  // Logo et « Papyrus » : un seul lien vers l'accueil, devant le menu
+  .navbar-brand {
+    position: relative;
+    z-index: 12;
+
+    @include media-breakpoint-up(md) {
+      margin-left: -0.75rem;
+    }
+
+    &:hover .text-logo,
+    &:focus-visible .text-logo {
+      color: var(--ds-navbar-link-color-hover);
+    }
+  }
+
+  // Menu affiché dans l'en-tête (≥ 1400 px)
+  .header-inline-navbar {
+    min-width: 0;
+
+    ::ng-deep {
+      nav.navbar-container {
+        background: transparent;
+        height: auto;
+        min-height: 0;
+      }
+
+      .container {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .navbar-navigation {
+        flex-wrap: nowrap;
+        justify-content: safe center;
+        column-gap: 1.25rem;
+
+        > * {
+          margin-top: 0 !important;
+        }
+      }
+
+      .nav-udem a {
+        margin-right: 0 !important;
+      }
+    }
+  }
+
+  // Le champ de recherche déplié passe devant le menu
+  .navbar-right-bib {
+    position: relative;
+    z-index: 11;
+  }
 }

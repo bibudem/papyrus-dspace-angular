@@ -318,6 +318,8 @@ ds-file-download-link a.dont-break-out:hover {
   border-top: 10px solid $green;
   // L'image secondaire est en position absolute et peut déborder sous le cadre.
   overflow: hidden;
+  // Même espace en bas qu'en haut (bordure + pt-4)
+  padding-bottom: 2.5rem;
 
   .section-title {
     font-family: $font-family-sans-serif;
@@ -325,6 +327,10 @@ ds-file-download-link a.dont-break-out:hover {
     font-style: normal;
     font-weight: 550;
     color: #FFFFFF;
+
+    @media (max-width: 767.98px) {
+      font-size: 1.85rem;
+    }
   }
 
   .section-description {

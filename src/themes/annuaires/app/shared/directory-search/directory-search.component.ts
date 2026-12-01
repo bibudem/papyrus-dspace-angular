@@ -18,10 +18,7 @@ import {
   APP_CONFIG,
   AppConfig,
 } from '../../../../../config/app-config.interface';
-import { UUIDThemeConfig } from '../../../../../config/theme.config';
-
-/** Thème dont l'UUID (config.*.yml) est celui de la communauté du répertoire. */
-const DIRECTORY_THEME = 'annuaires';
+import { getDirectoryUuid } from '../../../../montreal/app/shared/directory-route';
 
 /**
  * Loupe du répertoire, sur le modèle de la recherche de l'en-tête DSpace (ds-search-navbar) :
@@ -78,7 +75,6 @@ export class DirectorySearchComponent {
   }
 
   private directoryScope(): string | undefined {
-    const theme = this.appConfig.themes?.find(({ name }) => name === DIRECTORY_THEME) as UUIDThemeConfig | undefined;
-    return theme?.uuid;
+    return getDirectoryUuid(this.appConfig);
   }
 }

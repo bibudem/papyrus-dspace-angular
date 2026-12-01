@@ -3486,7 +3486,7 @@
 
   "menu.section.browse_community_by_title": "By Title",
 
-  "menu.section.browse_global": "Browse Papyrus",
+  "menu.section.browse_global": "Browse",
 
   "menu.section.browse_global_by_author": "By Author",
 
@@ -7436,7 +7436,7 @@
 
   "papyrus.home.new.title": "Papyrus: Give a New Reach to Your Work",
 
-  "papyrus.home.new.description": "Papyrus is the institutional repository of the Université de Montréal. It provides open access to theses and dissertations submitted at UdeM, as well as research work from the UdeM community (scholarly journal articles, book chapters, etc.). It serves as the platform for preserving and disseminating the scholarly output of the UdeM community.",
+  "papyrus.home.new.description": "Papyrus is the institutional repository of the Université de Montréal. It is the platform for preserving and disseminating UdeM’s scholarly output in open access, including theses and dissertations, as well as publications and research work (journal articles, book chapters, etc.). By depositing your work, you increase its visibility and ensure long-term access to it.",
 
   "papyrus.home.new.button": "Log in",
 
@@ -7486,6 +7486,8 @@
 
   "papyrus.menu.principale.a_propos": "About",
 
+  "papyrus.menu.principale.repertoire": "Faculty directory",
+
   "papyrus.footer.liens.lyrasis": "LYRASIS",
 
   "papyrus.menu.principale.a_propos_papyrus": "About Papyrus",
@@ -7526,7 +7528,7 @@
 
   "papyrus.footer.propulse_par": "Powered by",
 
-  "papyrus.menu.principale.deposer": "Submit to Papyrus",
+  "papyrus.menu.principale.deposer": "Submit",
 
   "papyrus.menu.principale.articles_publications": "Articles and publications",
 
@@ -7535,6 +7537,10 @@
   "papyrus.bouton.principale.articles_publications": "Share your articles",
 
   "papyrus.bouton.principale.theses_memoires": "Submit an academic work",
+
+  "papyrus.bouton.principale.repertoire": "Browse the directory",
+
+  "papyrus.home.repertoire.description": "Papyrus also highlights expertise at the Université de Montréal through the Faculty Directory, fed in part by ORCID.",
 
   "submission.sections.papyrus-TME.page-03": "Request for public access delay (Embargo)",
 

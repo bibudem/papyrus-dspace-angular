@@ -1,27 +1,37 @@
 <header>
   <div class="container">
-    <div class="d-flex flex-row justify-content-between">
+    <div class="header-bar d-flex flex-row align-items-baseline justify-content-between">
 
-      <a class="navbar-brand my-2" routerLink="/home">
+      <a class="navbar-brand my-2 flex-shrink-0" routerLink="/home">
         <img src="assets/montreal/images/logo_udem-officiel.svg" [attr.alt]="'menu.header.image.logo' | translate" class="logo-udem"/>
         <span class="text-logo"> | Papyrus</span>
       </a>
-    
+
+      <!-- ≥ 1400 px : menu entre le logo et la recherche -->
+      @if (isWideScreen$ | async) {
+        <ds-navbar class="header-inline-navbar flex-grow-1"></ds-navbar>
+      }
+
       <nav role="navigation" [attr.aria-label]="'nav.user.description' | translate" class="navbar navbar-light navbar-expand-md flex-shrink-0 px-0 navbar-right-bib">
         <ds-search-navbar></ds-search-navbar>
         <ds-lang-switch></ds-lang-switch>
         <ds-context-help-toggle></ds-context-help-toggle>
         <ds-auth-nav-menu></ds-auth-nav-menu>
         <ds-impersonate-navbar></ds-impersonate-navbar>
-        <div *ngIf="isMobile$ | async" class="pl-2">
-          <button class="navbar-toggler px-0" type="button" (click)="toggleNavbar()"
-                  aria-controls="collapsingNav"
-                  aria-expanded="false" [attr.aria-label]="'nav.toggle' | translate">
-            <span class="fas fa-bars fa-fw toggler-icon" aria-hidden="true"></span>
-          </button>
-        </div>
+        @if (isMobile$ | async) {
+          <div class="pl-2">
+            <button class="navbar-toggler px-0" type="button" (click)="toggleNavbar()"
+                    aria-controls="collapsingNav"
+                    aria-expanded="false" [attr.aria-label]="'nav.toggle' | translate">
+              <span class="fas fa-bars fa-fw toggler-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        }
       </nav>
     </div>
   </div>
-  <ds-navbar *ngIf="(isMobile$ | async) === false"></ds-navbar>
+  <!-- 768–1399 px : menu sous l'en-tête -->
+  @if ((isMobile$ | async) === false && (isWideScreen$ | async) === false) {
+    <ds-navbar></ds-navbar>
+  }
 </header>

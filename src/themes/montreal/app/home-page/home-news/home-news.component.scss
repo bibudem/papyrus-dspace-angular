@@ -1,3 +1,26 @@
 .btn .btn-dark .bib-home{
     background-color: white !important;
 }
+
+.btn {
+  --bs-btn-font-size: 0.9375rem;
+  --bs-btn-padding-x: 0.875rem;
+  white-space: nowrap;
+}
+
+// Survol lisible des boutons secondaires sur le fond vert
+.btn-outline-light,
+.btn-repertoire {
+  --bs-btn-hover-color: #024244;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: #024244;
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: #fff;
+}
+
+.btn-repertoire {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: rgba(255, 255, 255, 0.15);
+  --bs-btn-border-color: transparent;
+}
