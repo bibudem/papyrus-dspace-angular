@@ -15,6 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { DSpaceObjectDataService } from '../../../../../app/core/data/dspace-object-data.service';
 import { ViewMode } from '../../../../../app/core/shared/view-mode.model';
+import { SEARCH_CONFIG_SERVICE } from '../../../../../app/my-dspace-page/my-dspace-configuration.service';
 import { pushInOut } from '../../../../../app/shared/animations/push';
 import { SearchComponent as BaseComponent } from '../../../../../app/shared/search/search.component';
 import { SearchLabelsComponent } from '../../../../../app/shared/search/search-labels/search-labels.component';
@@ -23,9 +24,15 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
+import { APP_CONFIG } from '../../../../../config/app-config.interface';
+import { getDirectoryUuid } from '../../../../montreal/app/shared/directory-route';
+import { DefaultSortSearchConfigurationService } from '../../search-page/default-sort-search-configuration.service';
 import { isOrgUnitCollection } from '../org-unit-collection';
 
 export const ANNUAIRES_SEARCH_PLACEHOLDER = 'papyrus.annuaires.search-form.placeholder';
+
+/** Tris proposés dans la recherche de la communauté du Répertoire : pertinence et nom de famille. */
+const DIRECTORY_SORT_FIELDS = ['score', 'person.familyName'];
 
 /**
  * Recherche du répertoire : placeholder propre au répertoire plutôt que « Rechercher dans Papyrus ».
@@ -37,6 +44,12 @@ export const ANNUAIRES_SEARCH_PLACEHOLDER = 'papyrus.annuaires.search-form.place
   templateUrl: '../../../../../app/shared/search/search.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [pushInOut],
+  providers: [
+    {
+      provide: SEARCH_CONFIG_SERVICE,
+      useClass: DefaultSortSearchConfigurationService,
+    },
+  ],
   imports: [
     AsyncPipe,
     NgTemplateOutlet,
@@ -57,6 +70,8 @@ export class SearchComponent extends BaseComponent implements OnInit, DoCheck {
   private readonly dsoService = inject(DSpaceObjectDataService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  private readonly directoryUuid = getDirectoryUuid(inject(APP_CONFIG));
+
   private checkedScope: string;
 
   ngOnInit(): void {
@@ -64,6 +79,10 @@ export class SearchComponent extends BaseComponent implements OnInit, DoCheck {
     // Un placeholder explicite passé par le parent est conservé.
     if (!this.searchFormPlaceholder || this.searchFormPlaceholder === 'search.search-form.placeholder') {
       this.searchFormPlaceholder = ANNUAIRES_SEARCH_PLACEHOLDER;
+    }
+    if (this.searchConfigService instanceof DefaultSortSearchConfigurationService) {
+      this.searchConfigService.allowedSortFields = () =>
+        this.scope && this.scope === this.directoryUuid ? DIRECTORY_SORT_FIELDS : null;
     }
     super.ngOnInit();
   }

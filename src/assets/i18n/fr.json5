@@ -4631,6 +4631,10 @@
 
   "search.filters.applied.f.jobTitle": "Fonction",
 
+  "search.filters.applied.f.statut": "Statut",
+
+  "papyrus.directory.inactive": "Profil non actif à l'UdeM",
+
   "search.filters.applied.f.isOrgUnitOfPerson": "Unité académique",
 
   "search.filters.applied.f.birthDate.max": "Date de naissance (fin de l'intervalle)",
@@ -4758,6 +4762,12 @@
   "search.filters.filter.itemtype.label": "Recherche d'un type",
 
   "search.filters.filter.jobTitle.head": "Fonction",
+
+  "search.filters.filter.statut.head": "Statut",
+
+  "search.filters.filter.statut.label": "Statut",
+
+  "search.filters.filter.statut.placeholder": "Statut",
 
   "search.filters.filter.jobTitle.placeholder": "Fonction",
 
@@ -7679,7 +7689,7 @@
 
   "papyrus.orcid-profile.period.ongoing": "{{start}} à aujourd'hui",
 
-  "papyrus.orcid-profile.educations": "Formations",
+  "papyrus.orcid-profile.educations": "Formation",
 
   "papyrus.orcid-profile.keywords": "Domaines de recherche",
 
@@ -7893,6 +7903,8 @@
 
 
   "papyrus.person.page.uri": "Lien permanent",
+
+  "papyrus.orcid-profile.websites": "Sites web et réseaux sociaux :",
 
   "papyrus.person.page.relation.affiliation": "Affiliation",
 

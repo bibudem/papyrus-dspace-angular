@@ -9,8 +9,7 @@
 }
 
 // Survol lisible des boutons secondaires sur le fond vert
-.btn-outline-light,
-.btn-repertoire {
+.btn-outline-light {
   --bs-btn-hover-color: #024244;
   --bs-btn-hover-bg: #fff;
   --bs-btn-hover-border-color: #fff;
@@ -19,8 +18,25 @@
   --bs-btn-active-border-color: #fff;
 }
 
+// Vert secondaire, comme le bouton « Personnaliser » du popup des cookies
 .btn-repertoire {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: rgba(255, 255, 255, 0.15);
+  --bs-btn-color: rgba(255, 255, 255, 0.9);
+  --bs-btn-bg: #04696c;
   --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #04696c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #04696c;
+  --bs-btn-active-border-color: transparent;
+  border-radius: 60px;
+  transition: filter 0.2s ease-in-out, color 0.2s ease-in-out;
+
+  &:hover {
+    filter: brightness(0.75);
+  }
+
+  &:active {
+    filter: brightness(0.7);
+  }
 }

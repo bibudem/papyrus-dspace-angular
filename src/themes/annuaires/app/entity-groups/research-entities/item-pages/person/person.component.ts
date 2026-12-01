@@ -63,6 +63,7 @@ import {
   PersonFundings,
   PersonFundingsService,
 } from '../../../../person-fundings/person-fundings.service';
+import { isInactivePerson } from '../../../../shared/udem-status';
 import { getPersonDisplayName } from '../../person-name';
 
 type ProfileTabId = 'presentation' | 'works' | 'fundings' | 'publications';
@@ -176,6 +177,10 @@ export class PersonComponent extends BaseComponent implements OnInit {
 
   get orcidId(): string | null {
     return getOrcidId(this.object);
+  }
+
+  get isInactive(): boolean {
+    return isInactivePerson(this.object);
   }
 
   get emails(): string[] {

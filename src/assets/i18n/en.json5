@@ -4637,6 +4637,10 @@
 
   "search.filters.applied.f.jobTitle": "Job Title",
 
+  "search.filters.applied.f.statut": "Status",
+
+  "papyrus.directory.inactive": "Profile not active at UdeM",
+
   "search.filters.applied.f.isOrgUnitOfPerson": "Academic Unit",
 
   "search.filters.applied.f.birthDate.max": "End birth date",
@@ -4764,6 +4768,12 @@
   "search.filters.filter.itemtype.label": "Search type",
 
   "search.filters.filter.jobTitle.head": "Job Title",
+
+  "search.filters.filter.statut.head": "Status",
+
+  "search.filters.filter.statut.label": "Status",
+
+  "search.filters.filter.statut.placeholder": "Status",
 
   "search.filters.filter.jobTitle.placeholder": "Job Title",
 
@@ -7754,6 +7764,8 @@
 
 
   "papyrus.person.page.uri": "Permanent link",
+
+  "papyrus.orcid-profile.websites": "Websites and social links:",
 
   "papyrus.person.page.relation.affiliation": "Affiliation",
 

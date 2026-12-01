@@ -65,6 +65,21 @@ ds-community-page-sub-collection-list .pagination-info {
   margin-left: -10px;
 }
 
+// ── Profil inactif (liste et fiche) ──
+// Orange foncé : contraste suffisant (WCAG AA) sur fond blanc ou gris pâle.
+$inactive-orange: #b54708;
+
+// Mention « Profil non actif à l'UdeM » : couleur des autres infos, orange au survol.
+.annuaires-inactive-status {
+  color: var(--bs-secondary-color, #6c757d);
+  transition: color 0.15s ease-in-out;
+
+  &:hover,
+  .annuaires-search-result-card:hover & {
+    color: $inactive-orange;
+  }
+}
+
 // ── Carte de résultat (liste) ──
 .annuaires-search-result-card {
   position: relative; // pour que .stretched-link (nom) couvre toute la carte
@@ -144,6 +159,30 @@ ds-community-page-sub-collection-list .pagination-info {
     font-size: 1.1rem;
     transition: transform 0.15s ease-in-out, color 0.15s ease-in-out;
   }
+
+  // Profil inactif : liseré orange, photo et nom atténués jusqu'au survol.
+  &--inactive {
+    background-color: #f7f7f7;
+    border-left: 4px solid $inactive-orange;
+
+    .annuaires-search-result-card__thumbnail,
+    .annuaires-search-result-card__name {
+      opacity: 0.7;
+      transition: opacity 0.15s ease-in-out, filter 0.15s ease-in-out;
+    }
+
+    .annuaires-search-result-card__thumbnail {
+      filter: grayscale(1);
+    }
+
+    &:hover {
+      .annuaires-search-result-card__thumbnail,
+      .annuaires-search-result-card__name {
+        opacity: 1;
+        filter: none;
+      }
+    }
+  }
 }
 
 // ── Carte de résultat (grille) ──
@@ -186,6 +225,13 @@ ds-community-page-sub-collection-list .pagination-info {
 }
 
 // ── Fiche Person ──
+// Mention de profil inactif, à la place et à la taille du lien de l'unité.
+.person-page .person-status {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
 // Affiliation collée au reste de la fiche. !important : les styles du composant DSpace passent après ce fichier.
 .person-page .person-affiliation {
   .simple-view-element {

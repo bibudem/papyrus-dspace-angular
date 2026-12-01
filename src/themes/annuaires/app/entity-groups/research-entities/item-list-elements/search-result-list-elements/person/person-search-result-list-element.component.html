@@ -1,4 +1,4 @@
-<div class="annuaires-search-result-card">
+<div class="annuaires-search-result-card" [class.annuaires-search-result-card--inactive]="isInactive">
   <a *ngIf="linkType !== linkTypes.None" [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
      [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"
      [routerLink]="[itemPageRoute]" class="annuaires-search-result-card__thumbnail" role="link" tabindex="-1">
@@ -27,9 +27,16 @@
         </span>
       </ds-truncatable-part>
 
-      <div *ngIf="affiliationName$ | async as affiliationName" class="annuaires-search-result-card__meta annuaires-search-result-card__affiliation">
-        {{ affiliationName }}
-      </div>
+      <!-- Prof inactif : message à la place de l'unité d'affiliation -->
+      @if (isInactive) {
+        <div class="annuaires-search-result-card__meta annuaires-search-result-card__affiliation annuaires-inactive-status">
+          {{ 'papyrus.directory.inactive' | translate }}
+        </div>
+      } @else {
+        <div *ngIf="affiliationName$ | async as affiliationName" class="annuaires-search-result-card__meta annuaires-search-result-card__affiliation">
+          {{ affiliationName }}
+        </div>
+      }
     </ds-truncatable>
 
     <span *ngIf="hasOrcid" class="annuaires-search-result-card__orcid-badge">

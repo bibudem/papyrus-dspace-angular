@@ -20,6 +20,16 @@
                 <i class="fas fa-external-link-alt fa-xs ms-1" aria-hidden="true"></i>
               </a>
             </p>
+            @if (profile.researcherUrls.length > 0) {
+              <p class="oe-id-row oe-links-row mb-0">
+                {{ 'papyrus.orcid-profile.websites' | translate }}
+                <span>
+                  @for (link of profile.researcherUrls; track link.url; let last = $last) {
+                    <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="oe-orcid-link">{{ link.name }}<i class="fas fa-external-link-alt fa-xs ms-1" aria-hidden="true"></i></a>@if (!last) {<span>, </span>}
+                  }
+                </span>
+              </p>
+            }
           </div>
 
           <div class="oe-body">

@@ -37,14 +37,14 @@ import {
   AppConfig,
 } from '../../../../../../../../config/app-config.interface';
 import { getOrcidId } from '../../../../../orcid-members/orcid-id';
+import { isInactivePerson } from '../../../../../shared/udem-status';
 
-/** Carte « chercheur·euse » (vue liste) : ajoute l'unité d'affiliation et un badge ORCID. */
+/** Carte « chercheur·euse » (vue liste) : unité d'affiliation (ou mention de profil inactif) et badge ORCID. */
 @listableObjectComponent('PersonSearchResult', ViewMode.ListElement, Context.Any, 'annuaires')
 @Component({
   selector: 'ds-person-search-result-list-element',
   styleUrls: ['./person-search-result-list-element.component.scss'],
   templateUrl: './person-search-result-list-element.component.html',
-  standalone: true,
   imports: [
     AsyncPipe,
     NgClass,
@@ -74,6 +74,10 @@ export class PersonSearchResultListElementComponent extends BaseComponent implem
   ngOnInit(): void {
     super.ngOnInit();
 
+    if (this.isInactive) {
+      this.affiliationName$ = of(null);
+      return;
+    }
     const options = Object.assign(new FindListOptions(), { elementsPerPage: 1, currentPage: 1 });
     this.affiliationName$ = this.relationshipService.getRelatedItemsByLabel(this.dso, 'isOrgUnitOfPerson', options).pipe(
       getFirstCompletedRemoteData(),
@@ -83,6 +87,10 @@ export class PersonSearchResultListElementComponent extends BaseComponent implem
       }),
       catchError(() => of(null)),
     );
+  }
+
+  get isInactive(): boolean {
+    return isInactivePerson(this.dso);
   }
 
   get hasOrcid(): boolean {

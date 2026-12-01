@@ -7,11 +7,16 @@
     <ds-dso-edit-menu class="flex-shrink-0"></ds-dso-edit-menu>
   </div>
 
-  <ds-related-items
-    class="d-block person-affiliation"
-    [parentItem]="object"
-    [relationType]="'isOrgUnitOfPerson'">
-  </ds-related-items>
+  <!-- Prof inactif : message à la place de l'unité d'affiliation -->
+  @if (isInactive) {
+    <p class="person-status annuaires-inactive-status">{{ 'papyrus.directory.inactive' | translate }}</p>
+  } @else {
+    <ds-related-items
+      class="d-block person-affiliation"
+      [parentItem]="object"
+      [relationType]="'isOrgUnitOfPerson'">
+    </ds-related-items>
+  }
 
   @if (orcidId) {
     <p class="person-orcid-link mt-2 mb-2">
