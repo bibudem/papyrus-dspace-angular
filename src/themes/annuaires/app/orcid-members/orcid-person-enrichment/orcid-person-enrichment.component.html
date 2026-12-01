@@ -36,7 +36,7 @@
 
             @if (hasFrenchBiography(profile)) {
               <section class="oe-section">
-                <h3>{{ 'papyrus.orcid-profile.biography' | translate }}</h3>
+                <h3 class="oe-item-title oe-section-title lead">{{ 'papyrus.orcid-profile.biography' | translate }}</h3>
                 <p id="oe-biography" class="oe-bio-text">{{ showFullBio ? profile.biography : truncatedBio(profile.biography) }}</p>
                 @if (profile.biography.length > bioPreviewLength) {
                   <button type="button" class="annuaires-show-more mt-2" aria-controls="oe-biography"

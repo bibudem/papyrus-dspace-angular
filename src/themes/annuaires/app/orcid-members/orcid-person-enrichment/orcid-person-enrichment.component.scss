@@ -170,6 +170,13 @@ $accordion-padding-y: 0.875rem;
   color: $darkgreen;
 }
 
+// Titre « Biographie » au style des titres d'entrée (ex. « Fellow »), et non des titres h3.
+.oe-section-title {
+  margin-bottom: 0.5rem;
+  font-family: inherit;
+  line-height: inherit;
+}
+
 .oe-affiliation-org { color: $gray-700; margin-bottom: 0.1rem; }
 .oe-affiliation-period { font-size: 0.9rem; color: $gray-600; }
 

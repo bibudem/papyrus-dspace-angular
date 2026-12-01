@@ -69,12 +69,11 @@ ds-community-page-sub-collection-list .pagination-info {
 // Orange foncé : contraste suffisant (WCAG AA) sur fond blanc ou gris pâle.
 $inactive-orange: #b54708;
 
-// Mention « Profil non actif à l'UdeM » : couleur des autres infos, orange au survol.
+// Mention « Profil non actif à l'UdeM » dans la liste : couleur des autres infos, orange au survol de la carte.
 .annuaires-inactive-status {
   color: var(--bs-secondary-color, #6c757d);
   transition: color 0.15s ease-in-out;
 
-  &:hover,
   .annuaires-search-result-card:hover & {
     color: $inactive-orange;
   }
@@ -160,10 +159,9 @@ $inactive-orange: #b54708;
     transition: transform 0.15s ease-in-out, color 0.15s ease-in-out;
   }
 
-  // Profil inactif : liseré orange, photo et nom atténués jusqu'au survol.
+  // Profil inactif : fond grisé, photo et nom atténués jusqu'au survol.
   &--inactive {
     background-color: #f7f7f7;
-    border-left: 4px solid $inactive-orange;
 
     .annuaires-search-result-card__thumbnail,
     .annuaires-search-result-card__name {
@@ -225,8 +223,9 @@ $inactive-orange: #b54708;
 }
 
 // ── Fiche Person ──
-// Mention de profil inactif, à la place et à la taille du lien de l'unité.
+// Mention de profil inactif, à la place et à la taille du lien de l'unité, en orange comme son icône.
 .person-page .person-status {
+  color: $inactive-orange;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -236,7 +235,6 @@ $inactive-orange: #b54708;
 
   .person-status-icon {
     font-size: 0.85em;
-    color: $inactive-orange;
   }
 }
 
