@@ -7500,7 +7500,7 @@
 
   "papyrus.menu.principale.a_propos": "About",
 
-  "papyrus.menu.principale.repertoire": "Faculty directory",
+  "papyrus.menu.principale.repertoire": "Research profiles directory",
 
   "papyrus.footer.liens.lyrasis": "LYRASIS",
 
@@ -7554,7 +7554,7 @@
 
   "papyrus.bouton.principale.repertoire": "Browse the directory",
 
-  "papyrus.home.repertoire.description": "Papyrus also highlights expertise at the Université de Montréal through the Faculty Directory, fed in part by ORCID.",
+  "papyrus.home.repertoire.description": "Papyrus also highlights expertise at the Université de Montréal through the Research Profiles Directory, fed in part by ORCID.",
 
   "submission.sections.papyrus-TME.page-03": "Request for public access delay (Embargo)",
 
@@ -7630,7 +7630,7 @@
 
   "papyrus.directory.orcid-badge": "ORCID profile",
 
-  "papyrus.annuaires.banner-title": "Faculty Directory",
+  "papyrus.annuaires.banner-title": "Research Profiles Directory",
 
   "papyrus.annuaires.banner-subtitle": "Faculty and academic units of Université de Montréal",
 

@@ -2,7 +2,7 @@ import { getCommunityPageRoute } from '../../../../app/community-page/community-
 import { AppConfig } from '../../../../config/app-config.interface';
 import { UUIDThemeConfig } from '../../../../config/theme.config';
 
-/** Thème dont l'UUID est celui de la communauté du Répertoire des professeur·es. */
+/** Thème dont l'UUID est celui de la communauté du Répertoire des profils de recherche. */
 const DIRECTORY_THEME = 'annuaires';
 
 /** UUID de la communauté du Répertoire, ou undefined si le thème annuaires n'est pas configuré. */

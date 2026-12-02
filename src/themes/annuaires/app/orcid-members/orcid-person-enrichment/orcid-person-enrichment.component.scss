@@ -37,17 +37,8 @@
 }
 
 .oe-orcid-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 50%;
-  background-color: $orcid-green;
-  color: $white;
-  font-weight: 700;
-  font-size: 0.55rem;
-  letter-spacing: -0.04em;
   flex-shrink: 0;
 }
 

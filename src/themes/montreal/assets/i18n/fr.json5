@@ -1015,7 +1015,7 @@
   "papyrus.info.alert.message": "<span class=\"tme\">\n  <i class=\"fa fa-info-circle\" aria-hidden=\"true\"></i>\n  <strong>Dépôt obligatoire des thèses et mémoires</strong>:<br>\n  Pour toute information ou soutien concernant le dépôt électronique de thèses et mémoires, consultez plutôt le site \n  <a href=\"http://www.bib.umontreal.ca/theses\" target=\"_blank\">Thèses et mémoires UdeM</a> et en particulier sa section \n  <a href=\"http://www.bib.umontreal.ca/theses/aide.htm\" target=\"_blank\">Besoin d'aide</a>.\n</span>",
   "papyrus.menu.principale.info": "Infos",
   "papyrus.menu.principale.a_propos": "À propos",
-  "papyrus.menu.principale.repertoire": "Répertoire des professeur·es",
+  "papyrus.menu.principale.repertoire": "Répertoire des profils de recherche",
   "papyrus.menu.principale.a_propos_papyrus": "À propos de Papyrus",
   "papyrus.menu.principale.sous_menu_1": "Dépôt de thèse ou mémoire",
   "papyrus.menu.principale.sous_menu_2": "Guide pour le dépôt dans les collections",

@@ -69,6 +69,7 @@
   // Menu affiché dans l'en-tête (≥ 1400 px)
   .header-inline-navbar {
     min-width: 0;
+    margin-left: 2rem;
 
     ::ng-deep {
       nav.navbar-container {
