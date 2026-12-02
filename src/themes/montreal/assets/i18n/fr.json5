@@ -1025,7 +1025,7 @@
   "papyrus.bouton.principale.articles_publications": "Partager vos articles",
   "papyrus.bouton.principale.theses_memoires": "Soumettre un travail académique",
   "papyrus.bouton.principale.repertoire": "Parcourir le Répertoire",
-  "papyrus.home.repertoire.description": "Papyrus met aussi en valeur l’expertise à l’Université de Montréal dans le Répertoire des professeures et professeurs, alimenté entre autres par ORCID.",
+  "papyrus.home.repertoire.description": "Papyrus met aussi en valeur l’expertise à l’Université de Montréal dans le Répertoire des profils de recherche, alimenté entre autres par ORCID.",
   "submission.sections.upload.info": "Vous trouverez ici tous les fichiers actuellement associés à la soumission. Vous pouvez télécharger des fichiers complémentaires simplement en les glissant n'importe où sur cette page",
   "mydspace.status.mydspaceValidation": "En cours de validation",
   "mydspace.status.mydspaceWaitingController": "En attente d'assignation",
@@ -1782,7 +1782,7 @@
   "papyrus.person.fundings.updated": "Dernière mise à jour : {{date}}",
 
   "papyrus.directory.orcid-badge": "Profil ORCID",
-  "papyrus.annuaires.banner-title": "Répertoire des professeures et professeurs",
+  "papyrus.annuaires.banner-title": "Répertoire des profils de recherche",
   "papyrus.annuaires.banner-subtitle": "Professeur·es et unités académiques de l'Université de Montréal",
   "papyrus.annuaires.browse.units": "Professeur·es et unités académiques",
   "papyrus.annuaires.browse.keywords": "Expertises",
