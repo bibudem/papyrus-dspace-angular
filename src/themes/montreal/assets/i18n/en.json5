@@ -874,7 +874,7 @@
   "papyrus.info.alert.message": "<span class=\"tme\">\n  <i class=\"fa fa-info-circle\" aria-hidden=\"true\"></i>\n  <strong>Mandatory Submission of Theses and Dissertations</strong>:<br>\n  For any information or support regarding the electronic submission of theses and dissertations, please refer to the website \n  <a href=\"http://www.bib.umontreal.ca/theses\" target=\"_blank\">UdeM Theses and Dissertations</a> and especially its section \n  <a href=\"http://www.bib.umontreal.ca/theses/aide.htm\" target=\"_blank\">Need Help</a>.\n</span>",
   "papyrus.menu.principale.info": "Infos",
   "papyrus.menu.principale.a_propos": "About",
-  "papyrus.menu.principale.repertoire": "Research profiles directory",
+  "papyrus.menu.principale.repertoire": "Research profiles",
   "papyrus.menu.principale.a_propos_papyrus": "About Papyrus",
   "papyrus.menu.principale.sous_menu_1": "Thesis or dissertation deposit",
   "papyrus.menu.principale.sous_menu_2": "Guide for depositing in collections",

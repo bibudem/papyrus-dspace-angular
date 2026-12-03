@@ -225,7 +225,15 @@ $accordion-padding-y: 0.875rem;
 
 .work-year { font-size: 0.9rem; color: $gray-600; }
 
-.work-title { margin-bottom: 0.15rem; }
+.work-title {
+  margin-bottom: 0.15rem;
+
+  // Titre sans lien : même rendu que les titres avec lien (a.lead).
+  span.lead {
+    font-weight: 450;
+    color: $greensecondary;
+  }
+}
 
 .work-journal { color: $gray-700; margin-bottom: 0.1rem; }
 .work-doi { font-size: 0.9rem; color: $gray-600; margin-bottom: 0; }
