@@ -76,14 +76,12 @@ const TAB_PARAM = 'tab';
 interface ProfileTab {
   id: ProfileTabId;
   label: string;
-  /** Onglet marqué du logo ORCID. Pas Financements, qui vient de Synchro Recherche. */
-  orcid: boolean;
 }
 
-const PRESENTATION_TAB: ProfileTab = { id: 'presentation', label: 'papyrus.person.page.tab.presentation', orcid: true };
-const WORKS_TAB: ProfileTab = { id: 'works', label: 'papyrus.person.page.tab.works', orcid: true };
-const FUNDINGS_TAB: ProfileTab = { id: 'fundings', label: 'papyrus.person.page.tab.fundings', orcid: false };
-const PUBLICATIONS_TAB: ProfileTab = { id: 'publications', label: 'papyrus.person.page.tab.papyrus', orcid: false };
+const PRESENTATION_TAB: ProfileTab = { id: 'presentation', label: 'papyrus.person.page.tab.presentation' };
+const WORKS_TAB: ProfileTab = { id: 'works', label: 'papyrus.person.page.tab.works' };
+const FUNDINGS_TAB: ProfileTab = { id: 'fundings', label: 'papyrus.person.page.tab.fundings' };
+const PUBLICATIONS_TAB: ProfileTab = { id: 'publications', label: 'papyrus.person.page.tab.papyrus' };
 
 /** Expertises visibles avant « Voir plus ». */
 const EXPERTISE_PREVIEW_COUNT = 10;
@@ -119,12 +117,6 @@ interface ProfileContent {
 
 interface ProfileView extends ProfileContent {
   activeTab: ProfileTabId;
-}
-
-interface Expertise {
-  keywords: string[];
-  /** Mots-clés lus dans le profil ORCID ; sinon ceux de Papyrus (dc.subject.discipline). */
-  fromOrcid: boolean;
 }
 
 /**
@@ -165,7 +157,7 @@ export class PersonComponent extends BaseComponent implements OnInit {
   view$: Observable<ProfileView>;
 
   /** Mots-clés du profil ORCID, sinon les expertises de Papyrus pour les profils sans mots-clés ORCID. */
-  expertise$: Observable<Expertise>;
+  expertises$: Observable<string[]>;
 
   readonly expertisePreviewCount = EXPERTISE_PREVIEW_COUNT;
 
@@ -206,10 +198,10 @@ export class PersonComponent extends BaseComponent implements OnInit {
   ngOnInit(): void {
     super.ngOnInit();
     const profile$ = this.loadOrcidProfile().pipe(shareReplay({ bufferSize: 1, refCount: true }));
-    this.expertise$ = profile$.pipe(
-      map((profile): Expertise => profile?.keywords.length > 0
-        ? { keywords: profile.keywords, fromOrcid: true }
-        : { keywords: this.object?.allMetadataValues('dc.subject.discipline') ?? [], fromOrcid: false }),
+    this.expertises$ = profile$.pipe(
+      map((profile) => profile?.keywords.length > 0
+        ? profile.keywords
+        : this.object?.allMetadataValues('dc.subject.discipline') ?? []),
     );
     const content$ = combineLatest([profile$, this.loadPublicationRoles(), this.loadFundings()]).pipe(
       map(([profile, publicationRoles, fundings]): ProfileContent => ({

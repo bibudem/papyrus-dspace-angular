@@ -29,8 +29,8 @@
     </p>
   }
 
-  @let expertise = expertise$ | async;
-  @let hasExpertise = expertise?.keywords.length > 0;
+  @let expertises = expertises$ | async;
+  @let hasExpertise = expertises?.length > 0;
 
   <div class="person-content-row row g-4 align-items-start">
 
@@ -59,28 +59,19 @@
       }
       <!-- Texte simple : pas de lien vers l'index de parcours des expertises. -->
       @if (hasExpertise) {
-        <div class="simple-view-element person-expertise">
-          <h2 class="simple-view-element-header">
-            @if (expertise.fromOrcid) {
-              <img src="assets/annuaires/images/ORCID-iD_icon_unauth_vector.svg" class="person-expertise-orcid"
-                   width="16" height="16"
-                   [alt]="'papyrus.person.page.discipline.orcid' | translate"
-                   [title]="'papyrus.person.page.discipline.orcid' | translate">
-            }
-            {{ 'papyrus.person.page.discipline' | translate }}
-          </h2>
+        <ds-metadata-field-wrapper [label]="'papyrus.person.page.discipline' | translate">
           <ul id="person-expertises" class="person-expertise-list list-unstyled mb-0">
-            @for (keyword of visibleKeywords(expertise.keywords); track keyword) {
+            @for (keyword of visibleKeywords(expertises); track keyword) {
               <li class="dont-break-out">{{ keyword }}</li>
             }
           </ul>
-          @if (expertise.keywords.length > expertisePreviewCount) {
+          @if (expertises.length > expertisePreviewCount) {
             <button type="button" class="annuaires-show-more mt-1" aria-controls="person-expertises"
                     [attr.aria-expanded]="showAllExpertises" (click)="toggleExpertises()">
               {{ (showAllExpertises ? 'search.filters.filter.show-less' : 'search.filters.filter.show-more') | translate }}
             </button>
           }
-        </div>
+        </ds-metadata-field-wrapper>
       }
       <ds-item-page-uri-field [item]="object"
         [fields]="['dc.identifier.uri']"
@@ -126,9 +117,6 @@
                     [attr.tabindex]="view.activeTab === tab.id ? 0 : -1"
                     (click)="selectTab(tab.id, view)"
                     (keydown)="onTabKeydown($event, view, i)">
-              @if (tab.orcid) {
-                <img src="assets/annuaires/images/ORCID-iD_icon_unauth_vector.svg" alt="" aria-hidden="true" width="16" height="16">
-              }
               {{ tab.label | translate }}
             </button>
           </li>
