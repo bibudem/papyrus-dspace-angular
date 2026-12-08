@@ -32,6 +32,7 @@ import {
   defaultIfEmpty,
   filter,
   map,
+  shareReplay,
   tap,
 } from 'rxjs/operators';
 
@@ -120,6 +121,12 @@ interface ProfileView extends ProfileContent {
   activeTab: ProfileTabId;
 }
 
+interface Expertise {
+  keywords: string[];
+  /** Mots-clés lus dans le profil ORCID ; sinon ceux de Papyrus (dc.subject.discipline). */
+  fromOrcid: boolean;
+}
+
 /**
  * Fiche Person en onglets : Présentation et Travaux viennent d'ORCID, Financements de Synchro Recherche,
  * Publications dans Papyrus des relations, cherchables par rôle (auteur·e, direction de recherche).
@@ -157,6 +164,9 @@ export class PersonComponent extends BaseComponent implements OnInit {
   /** Émis une fois les données ORCID et les publications connues, pour ne pas faire bouger la barre. */
   view$: Observable<ProfileView>;
 
+  /** Mots-clés du profil ORCID, sinon les expertises de Papyrus pour les profils sans mots-clés ORCID. */
+  expertise$: Observable<Expertise>;
+
   readonly expertisePreviewCount = EXPERTISE_PREVIEW_COUNT;
 
   showAllExpertises = false;
@@ -189,17 +199,19 @@ export class PersonComponent extends BaseComponent implements OnInit {
     return this.object?.allMetadataValues('person.email') ?? [];
   }
 
-  get expertises(): string[] {
-    return this.object?.allMetadataValues('dc.subject.discipline') ?? [];
-  }
-
-  get visibleExpertises(): string[] {
-    return this.showAllExpertises ? this.expertises : this.expertises.slice(0, EXPERTISE_PREVIEW_COUNT);
+  visibleKeywords(keywords: string[]): string[] {
+    return this.showAllExpertises ? keywords : keywords.slice(0, EXPERTISE_PREVIEW_COUNT);
   }
 
   ngOnInit(): void {
     super.ngOnInit();
-    const content$ = combineLatest([this.loadOrcidProfile(), this.loadPublicationRoles(), this.loadFundings()]).pipe(
+    const profile$ = this.loadOrcidProfile().pipe(shareReplay({ bufferSize: 1, refCount: true }));
+    this.expertise$ = profile$.pipe(
+      map((profile): Expertise => profile?.keywords.length > 0
+        ? { keywords: profile.keywords, fromOrcid: true }
+        : { keywords: this.object?.allMetadataValues('dc.subject.discipline') ?? [], fromOrcid: false }),
+    );
+    const content$ = combineLatest([profile$, this.loadPublicationRoles(), this.loadFundings()]).pipe(
       map(([profile, publicationRoles, fundings]): ProfileContent => ({
         tabs: [
           ...(hasPresentationContent(profile) ? [PRESENTATION_TAB] : []),

@@ -7602,6 +7602,8 @@
 
   "papyrus.orcid-profile.period.ongoing": "{{start}} to present",
 
+  "papyrus.orcid-profile.employments": "Employment",
+
   "papyrus.orcid-profile.educations": "Education",
 
   "papyrus.orcid-profile.keywords": "Research areas",
@@ -7765,6 +7767,8 @@
   "person.page.relation.affiliation": "Affiliation",
 
   "papyrus.person.page.discipline": "Expertise",
+
+  "papyrus.person.page.discipline.orcid": "Keywords from the ORCID profile",
 
 
   "papyrus.person.page.uri": "Permanent link",

@@ -1762,6 +1762,8 @@
 
   "papyrus.person.page.discipline": "Expertise",
 
+  "papyrus.person.page.discipline.orcid": "Mots-clés issus du profil ORCID",
+
   "papyrus.person.page.uri": "Lien permanent",
   "search.filters.filter.statut.head": "Statut",
   "search.filters.applied.f.statut": "Statut",
@@ -1814,6 +1816,8 @@
   "papyrus.orcid-profile.activity-type.service": "Service",
   "papyrus.orcid-profile.period.range": "{{start}} à {{end}}",
   "papyrus.orcid-profile.period.ongoing": "{{start}} à aujourd'hui",
+  "papyrus.orcid-profile.employments": "Affiliation",
+
   "papyrus.orcid-profile.educations": "Formation",
   "papyrus.orcid-profile.keywords": "Domaines de recherche",
   "papyrus.orcid-profile.publications.filter-all": "Tous",

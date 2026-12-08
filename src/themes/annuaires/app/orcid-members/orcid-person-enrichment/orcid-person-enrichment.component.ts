@@ -62,16 +62,18 @@ const ONGOING_KINDS: ReadonlySet<ProfessionalActivityKind> = new Set(['invited-p
 export type OrcidProfileSection = 'presentation' | 'works';
 
 /** Sections de l'accordéon de la présentation. */
-type ActivitySection = 'professional-activities' | 'educations';
+type ActivitySection = 'employments' | 'professional-activities' | 'educations';
 
 interface OrcidPanelViewModel {
   status: 'loading' | 'loaded' | 'unavailable';
   profile: OrcidResearcherProfile | null;
+  /** Postes en cours d'abord, puis du plus récent au plus ancien. */
+  employments: OrcidAffiliationEntry[];
   professionalActivities: ProfessionalActivity[];
 }
 
-const VM_LOADING: OrcidPanelViewModel = { status: 'loading', profile: null, professionalActivities: [] };
-const VM_UNAVAILABLE: OrcidPanelViewModel = { status: 'unavailable', profile: null, professionalActivities: [] };
+const VM_LOADING: OrcidPanelViewModel = { status: 'loading', profile: null, employments: [], professionalActivities: [] };
+const VM_UNAVAILABLE: OrcidPanelViewModel = { status: 'unavailable', profile: null, employments: [], professionalActivities: [] };
 
 /**
  * Une partie du profil ORCID public d'une personne : présentation (biographie et activités en accordéon)
@@ -107,8 +109,8 @@ export class OrcidPersonEnrichmentComponent implements OnInit {
   /** Type de travail filtré, null pour tous. */
   activeWorkTypeFilter: string | null = null;
 
-  /** Sections dépliées : Activités professionnelles ouverte au départ (rendue seulement si elle a du contenu). */
-  expandedSections = new Set<ActivitySection>(['professional-activities']);
+  /** Sections dépliées au départ (rendues seulement si elles ont du contenu). */
+  expandedSections = new Set<ActivitySection>(['employments', 'professional-activities']);
 
   readonly hasFrenchBiography = hasFrenchBiography;
 
@@ -124,6 +126,7 @@ export class OrcidPersonEnrichmentComponent implements OnInit {
       map((profile): OrcidPanelViewModel => ({
         status: 'loaded',
         profile,
+        employments: this.sortEmployments(profile.employments),
         professionalActivities: this.toProfessionalActivities(profile),
       })),
       catchError((err: unknown) => {
@@ -209,6 +212,16 @@ export class OrcidPersonEnrichmentComponent implements OnInit {
     ].filter(Boolean).join(', ');
     const place = [entry.city, entry.region, entry.country].filter(Boolean).join(', ');
     return [unit, place].filter(Boolean).join(' · ');
+  }
+
+  /** Poste sans date de fin affiché « à aujourd'hui ». */
+  isOngoingEmployment(entry: OrcidAffiliationEntry): boolean {
+    return !!entry.startDate && !entry.endDate;
+  }
+
+  private sortEmployments(entries: OrcidAffiliationEntry[] | undefined): OrcidAffiliationEntry[] {
+    return [...(entries ?? [])].sort((a, b) =>
+      Number(this.isOngoingEmployment(b)) - Number(this.isOngoingEmployment(a)) || compareByStartDateDesc(a, b));
   }
 
   private toProfessionalActivities(profile: OrcidResearcherProfile): ProfessionalActivity[] {

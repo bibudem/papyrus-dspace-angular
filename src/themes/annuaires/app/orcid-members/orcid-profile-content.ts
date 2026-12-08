@@ -65,6 +65,7 @@ export function hasPresentationContent(profile: OrcidResearcherProfile | null): 
   }
   return hasFrenchBiography(profile) || [
     profile.researcherUrls,
+    profile.employments,
     profile.distinctions,
     profile.invitedPositions,
     profile.memberships,

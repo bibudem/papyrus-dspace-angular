@@ -122,6 +122,8 @@ export interface OrcidResearcherProfile {
   /** Triées par année de publication décroissante. */
   works: OrcidWork[];
   worksTotal: number;
+  /** Section « Employment » d'ORCID. */
+  employments: OrcidAffiliationEntry[];
   distinctions: OrcidAffiliationEntry[];
   invitedPositions: OrcidAffiliationEntry[];
   educations: OrcidAffiliationEntry[];
@@ -189,7 +191,7 @@ interface OrcidWorksResponse {
   }> | null;
 }
 
-/** Modèle "Affiliations" v3, commun aux catégories lues (distinctions, invited-positions, educations, memberships, services). */
+/** Modèle "Affiliations" v3, commun aux catégories lues (employments, distinctions, invited-positions, educations, memberships, services). */
 interface OrcidAffiliationSummaryRaw {
   'put-code': number;
   'department-name'?: string | null;
@@ -218,6 +220,7 @@ interface OrcidAffiliationGroupResponse {
 
 /** Sections d'activités du dossier ORCID. */
 interface OrcidActivitiesResponse {
+  employments?: OrcidAffiliationGroupResponse | null;
   distinctions?: OrcidAffiliationGroupResponse | null;
   'invited-positions'?: OrcidAffiliationGroupResponse | null;
   educations?: OrcidAffiliationGroupResponse | null;
@@ -331,7 +334,7 @@ export class OrcidPublicApiService {
    */
   getResearcherProfile(orcidId: string): Observable<OrcidResearcherProfile> {
     // Version à incrémenter quand la forme du profil change, pour ignorer les profils déjà en cache.
-    const key = `profile|v2|${orcidId}`;
+    const key = `profile|v3|${orcidId}`;
     return this.getCachedOrFetch<OrcidResearcherProfile>(key, () =>
       this.fetchProfile(orcidId),
     { cacheIf: (profile) => !incompleteProfiles.has(profile) });
@@ -586,6 +589,7 @@ export class OrcidPublicApiService {
       fundings: this.mapFundings(activities?.fundings ?? null),
       works: this.mapWorks(activities?.works ?? null),
       worksTotal: this.countWorks(activities?.works ?? null),
+      employments: this.mapAffiliationGroup(activities?.employments, 'employment-summary'),
       distinctions: this.mapAffiliationGroup(activities?.distinctions, 'distinction-summary'),
       invitedPositions: this.mapAffiliationGroup(activities?.['invited-positions'], 'invited-position-summary'),
       educations: this.mapAffiliationGroup(activities?.educations, 'education-summary'),

@@ -29,6 +29,9 @@
     </p>
   }
 
+  @let expertise = expertise$ | async;
+  @let hasExpertise = expertise?.keywords.length > 0;
+
   <div class="person-content-row row g-4 align-items-start">
 
     <div class="col-12 col-md-4">
@@ -42,7 +45,7 @@
       </ds-metadata-field-wrapper>
 
       <!-- Sous la photo quand la colonne de droite a des expertises, sinon en haut de celle-ci -->
-      @if (expertises.length > 0) {
+      @if (hasExpertise) {
         <div class="mt-3">
           <ng-container *ngTemplateOutlet="contactFields"></ng-container>
         </div>
@@ -51,24 +54,33 @@
     </div>
 
     <div class="col-12 col-md-8">
-      @if (expertises.length === 0) {
+      @if (!hasExpertise) {
         <ng-container *ngTemplateOutlet="contactFields"></ng-container>
       }
       <!-- Texte simple : pas de lien vers l'index de parcours des expertises. -->
-      @if (expertises.length > 0) {
-        <ds-metadata-field-wrapper [label]="'papyrus.person.page.discipline' | translate">
+      @if (hasExpertise) {
+        <div class="simple-view-element person-expertise">
+          <h2 class="simple-view-element-header">
+            @if (expertise.fromOrcid) {
+              <img src="assets/annuaires/images/ORCID-iD_icon_unauth_vector.svg" class="person-expertise-orcid"
+                   width="16" height="16"
+                   [alt]="'papyrus.person.page.discipline.orcid' | translate"
+                   [title]="'papyrus.person.page.discipline.orcid' | translate">
+            }
+            {{ 'papyrus.person.page.discipline' | translate }}
+          </h2>
           <ul id="person-expertises" class="person-expertise-list list-unstyled mb-0">
-            @for (expertise of visibleExpertises; track expertise) {
-              <li class="dont-break-out">{{ expertise }}</li>
+            @for (keyword of visibleKeywords(expertise.keywords); track keyword) {
+              <li class="dont-break-out">{{ keyword }}</li>
             }
           </ul>
-          @if (expertises.length > expertisePreviewCount) {
+          @if (expertise.keywords.length > expertisePreviewCount) {
             <button type="button" class="annuaires-show-more mt-1" aria-controls="person-expertises"
                     [attr.aria-expanded]="showAllExpertises" (click)="toggleExpertises()">
               {{ (showAllExpertises ? 'search.filters.filter.show-less' : 'search.filters.filter.show-more') | translate }}
             </button>
           }
-        </ds-metadata-field-wrapper>
+        </div>
       }
       <ds-item-page-uri-field [item]="object"
         [fields]="['dc.identifier.uri']"

@@ -50,6 +50,20 @@
             <!-- Une section par catégorie non vide, chacune se déplie indépendamment -->
             <section class="oe-section oe-accordion">
 
+              <!-- « Employment » d'ORCID -->
+              @if (vm.employments.length > 0) {
+                <div class="oe-accordion-item facet-filter d-block mb-3 p-3">
+                  <ng-container *ngTemplateOutlet="sectionHeader; context: { $implicit: 'employments', label: 'papyrus.orcid-profile.employments', count: vm.employments.length }"></ng-container>
+                  @if (isExpanded('employments')) {
+                    <div id="oe-panel-employments" class="oe-accordion-body oe-affiliation-list">
+                      @for (entry of vm.employments; track entry.putCode) {
+                        <ng-container *ngTemplateOutlet="affiliation; context: { $implicit: entry, icon: 'fa-briefcase', ongoing: isOngoingEmployment(entry) }"></ng-container>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+
               <!-- Distinctions, postes invités, adhésions et services, comme sur orcid.org -->
               @if (vm.professionalActivities.length > 0) {
                 <div class="oe-accordion-item facet-filter d-block mb-3 p-3">

@@ -274,6 +274,22 @@ $inactive-orange: #b54708;
 
 // Interligne des autres champs de la fiche (Fonction, Courriel). Majuscule initiale quelle que soit
 // la saisie dans les données (ex. « low vision »).
+// Même rendu que les champs de ds-metadata-field-wrapper ; logo ORCID devant le titre quand les mots-clés en viennent.
+.person-expertise {
+  margin-bottom: 15px;
+
+  .simple-view-element-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.25rem;
+  }
+
+  .person-expertise-orcid {
+    flex-shrink: 0;
+  }
+}
+
 .person-expertise-list li {
   line-height: $line-height-base;
 
