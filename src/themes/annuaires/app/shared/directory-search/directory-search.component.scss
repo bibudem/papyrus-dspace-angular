@@ -32,7 +32,7 @@ $touch-target: 2.75rem; // 44 px, cible tactile recommandée
 
   // Jamais plus large que l'écran, marges comprises (petits téléphones).
   &.is-expanded {
-    width: min(320px, calc(100vw - 2rem));
+    width: min(400px, calc(100vw - 2rem));
     padding: 0 2.25rem 0 0.9rem;
     border-width: 1px;
     opacity: 1;

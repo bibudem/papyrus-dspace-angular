@@ -8,6 +8,7 @@ import {
   OnInit,
 } from '@angular/core';
 import {
+  NavigationEnd,
   Router,
   RouterLink,
 } from '@angular/router';
@@ -15,7 +16,10 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import {
+  filter,
   map,
+  startWith,
+  switchMap,
   take,
 } from 'rxjs/operators';
 
@@ -30,8 +34,8 @@ import { PageScrollComponent } from '../shared/page-scroll/page-scroll.component
 /**
  * Fil d'Ariane du thème "annuaires" : bandeau « Répertoire », avec la loupe du répertoire et le bouton
  * "Retour aux résultats" sur la même ligne.
- * Chargé seulement dans la zone de l'annuaire (cf. config.papyrus.yml) ; la logique du bouton retour
- * reprend celle d'ItemComponent pour l'offrir sur toutes les pages de la zone.
+ * Chargé seulement dans la zone de l'annuaire (cf. config.papyrus.yml). Le bouton retour reprend la logique
+ * d'ItemComponent : affiché sur les fiches, quand on y arrive depuis une page de résultats.
  */
 @Component({
   selector: 'ds-themed-breadcrumbs',
@@ -55,8 +59,11 @@ export class BreadcrumbsComponent extends BaseComponent implements OnInit {
 
   private readonly PREVIOUS_URL_SESSION_KEY = 'annuaire-previous-url';
 
-  /** Chemins depuis lesquels le bouton "Retour aux résultats" a du sens. */
+  /** Chemins depuis lesquels le bouton "Retour aux résultats" a du sens (ceux d'ItemComponent et /communities). */
   private readonly previousRoute = /^(\/home|\/search|\/browse|\/collections|\/communities|\/admin\/search|\/mydspace)/;
+
+  /** Pages d'item, seules à afficher le bouton, comme dans DSpace. */
+  private readonly itemPageRoute = /^\/(entities|items)\//;
 
   private storedPreviousUrl: string;
 
@@ -77,9 +84,15 @@ export class BreadcrumbsComponent extends BaseComponent implements OnInit {
       )),
     );
 
-    this.showBackButton$ = this.routeService.getPreviousUrl().pipe(
-      take(1),
+    // Le fil d'Ariane reste affiché d'une page à l'autre : état recalculé à chaque navigation.
+    this.showBackButton$ = this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      startWith(null),
+      switchMap(() => this.routeService.getPreviousUrl().pipe(take(1))),
       map((url) => {
+        if (!this.itemPageRoute.test(this.router.url)) {
+          return false;
+        }
         const fromRoute = this.pickAllowedPrevious(url);
 
         if (fromRoute) {
