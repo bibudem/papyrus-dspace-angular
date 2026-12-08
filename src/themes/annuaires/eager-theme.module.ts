@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { RouteReuseStrategy } from '@angular/router';
 
 import { RootModule } from '../../app/root.module';
 import { BreadcrumbsComponent } from './app/breadcrumbs/breadcrumbs.component';
@@ -15,6 +16,7 @@ import { PersonComponent } from './app/entity-groups/research-entities/item-page
 import { ConfigurationSearchPageComponent } from './app/search-page/configuration-search-page.component';
 import { BrowseByComponent } from './app/shared/browse-by/browse-by.component';
 import { ComcolPageBrowseByComponent } from './app/shared/comcol/comcol-page-browse-by/comcol-page-browse-by.component';
+import { ComcolRouteReuseStrategy } from './app/shared/comcol-route-reuse.strategy';
 import { SearchComponent } from './app/shared/search/search.component';
 import { SearchFiltersComponent } from './app/shared/search/search-filters/search-filters.component';
 
@@ -52,6 +54,7 @@ const DECLARATIONS = [
   ],
   providers: [
     ...ENTRY_COMPONENTS.map((component) => ({ provide: component })),
+    { provide: RouteReuseStrategy, useClass: ComcolRouteReuseStrategy },
   ],
 })
 export class EagerThemeModule {

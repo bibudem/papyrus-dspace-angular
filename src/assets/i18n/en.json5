@@ -7636,7 +7636,9 @@
 
   "papyrus.annuaires.banner-subtitle": "Faculty and academic units of Université de Montréal",
 
-  "papyrus.annuaires.browse.units": "Faculty and academic units",
+  "papyrus.annuaires.browse.persons": "Faculty",
+
+  "papyrus.annuaires.browse.units": "Academic units",
 
   "papyrus.annuaires.browse.keywords": "Expertise",
 

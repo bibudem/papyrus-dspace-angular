@@ -1,7 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
   Component,
-  HostBinding,
   Inject,
   inject,
   OnInit,
@@ -15,22 +14,26 @@ import {
   Scroll,
 } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { combineLatest } from 'rxjs';
+import {
+  combineLatest,
+  Observable,
+} from 'rxjs';
 import {
   distinctUntilChanged,
   filter,
   map,
   startWith,
-  take,
 } from 'rxjs/operators';
 
 import { getCollectionPageRoute } from '../../../../../../app/collection-page/collection-page-routing-paths';
 import { getCommunityPageRoute } from '../../../../../../app/community-page/community-page-routing-paths';
+import { DSONameService } from '../../../../../../app/core/breadcrumbs/dso-name.service';
 import { BrowseService } from '../../../../../../app/core/browse/browse.service';
-import { DSpaceObjectDataService } from '../../../../../../app/core/data/dspace-object-data.service';
+import { CollectionDataService } from '../../../../../../app/core/data/collection-data.service';
 import { PaginatedList } from '../../../../../../app/core/data/paginated-list.model';
 import { RemoteData } from '../../../../../../app/core/data/remote-data';
 import { BrowseDefinition } from '../../../../../../app/core/shared/browse-definition.model';
+import { Collection } from '../../../../../../app/core/shared/collection.model';
 import { getFirstCompletedRemoteData } from '../../../../../../app/core/shared/operators';
 import {
   ComcolPageBrowseByComponent as BaseComponent,
@@ -41,7 +44,7 @@ import {
   APP_CONFIG,
   AppConfig,
 } from '../../../../../../config/app-config.interface';
-import { isOrgUnitCollection } from '../../org-unit-collection';
+import { getDirectoryUuid } from '../../../../../montreal/app/shared/directory-route';
 
 /**
  * Onglets « Parcourir » masqués : peu pertinents pour un annuaire de personnes/unités (filtrage côté client,
@@ -58,12 +61,23 @@ const HIDDEN_OPTION_IDS = [
 
 /** Libellés propres à l'annuaire, pour ne pas toucher aux clés i18n partagées avec le reste du site. */
 const RELABELED_OPTIONS: Readonly<Record<string, string>> = {
-  comcols: 'papyrus.annuaires.browse.units',
   browse_subject: 'papyrus.annuaires.browse.keywords',
 };
 
 /**
- * Barre d'onglets « Parcourir » de l'annuaire : masque et renomme certains onglets.
+ * Un onglet par collection du Répertoire, vers sa recherche, à la place de « Communautés et collections ».
+ * Collections reconnues par leur type d'entité plutôt que par UUID, pour suivre les environnements.
+ */
+const COLLECTION_TAB_LABELS: Readonly<Record<string, string>> = {
+  Person: 'papyrus.annuaires.browse.persons',
+  OrgUnit: 'papyrus.annuaires.browse.units',
+};
+const COLLECTION_TAB_ORDER = Object.keys(COLLECTION_TAB_LABELS);
+
+/**
+ * Barre « Parcourir » du Répertoire, identique sur la communauté et ses collections :
+ * Recherche de la communauté, recherche de chaque collection, puis les index de parcours conservés.
+ * Remplace ngOnInit de la classe de base, dont elle reprend l'ouverture sur l'onglet Recherche.
  */
 @Component({
   selector: 'ds-base-comcol-page-browse-by',
@@ -78,10 +92,8 @@ const RELABELED_OPTIONS: Readonly<Record<string, string>> = {
 })
 export class ComcolPageBrowseByComponent extends BaseComponent implements OnInit {
 
-  /** Collection « Unités académiques » : la recherche suffit, la barre d'onglets est masquée. */
-  @HostBinding('class.d-none') hidden = false;
-
-  private readonly dsoService = inject(DSpaceObjectDataService);
+  private readonly collectionService = inject(CollectionDataService);
+  private readonly dsoNameService = inject(DSONameService);
 
   constructor(
     @Inject(APP_CONFIG) appConfig: AppConfig,
@@ -91,67 +103,34 @@ export class ComcolPageBrowseByComponent extends BaseComponent implements OnInit
     super(appConfig, router, browseServiceRef);
   }
 
-  /** Copie de ngOnInit de la classe de base, avec filtrage et renommage des onglets dans `allOptions$`. */
   ngOnInit(): void {
-    if (this.contentType === 'collection') {
-      this.subs.push(isOrgUnitCollection(this.dsoService, this.id)
-        .subscribe((isOrgUnits) => this.hidden = isOrgUnits));
+    const directoryId = getDirectoryUuid(this.appConfig) ?? (this.contentType === 'community' ? this.id : undefined);
+    if (!directoryId) {
+      super.ngOnInit();
+      return;
     }
+    const directoryRoute = getCommunityPageRoute(directoryId);
+    const ownRoute = this.contentType === 'collection' ? getCollectionPageRoute(this.id) : getCommunityPageRoute(this.id);
 
-    this.allOptions$ = this.browseServiceRef.getBrowseDefinitions().pipe(
-      getFirstCompletedRemoteData(),
-      map((browseDefListRD: RemoteData<PaginatedList<BrowseDefinition>>) => {
-        const allOptions: ComColPageNavOption[] = [];
-        if (browseDefListRD.hasSucceeded) {
-          let comColRoute: string;
-          if (this.contentType === 'collection') {
-            comColRoute = getCollectionPageRoute(this.id);
-            allOptions.push({
-              id: 'search',
-              label: 'collection.page.browse.search.head',
-              routerLink: `${comColRoute}/search`,
-            });
-          } else if (this.contentType === 'community') {
-            comColRoute = getCommunityPageRoute(this.id);
-            allOptions.push({
-              id: 'search',
-              label: 'collection.page.browse.search.head',
-              routerLink: `${comColRoute}/search`,
-            });
-            allOptions.push({
-              id: 'comcols',
-              label: 'community.all-lists.head',
-              routerLink: `${comColRoute}/subcoms-cols`,
-            });
-          }
-
-          allOptions.push(...browseDefListRD.payload.page.map((config: BrowseDefinition) => ({
-            id: `browse_${config.id}`,
-            label: `browse.comcol.by.${config.id}`,
-            routerLink: `${comColRoute}/browse/${config.id}`,
-          })));
-
-          // Onglet « Recherche » déplacé en fin de barre s'il n'est pas l'onglet par défaut (comme le cœur).
-          if (this.appConfig[this.contentType].defaultBrowseTab !== 'search') {
-            allOptions.push(allOptions.shift());
-          }
-        }
-        return allOptions
-          .filter((option) => !HIDDEN_OPTION_IDS.includes(option.id))
-          .map((option) => RELABELED_OPTIONS[option.id]
-            ? { ...option, label: RELABELED_OPTIONS[option.id] }
-            : option,
-          );
-      }),
+    this.allOptions$ = combineLatest([
+      this.browseServiceRef.getBrowseDefinitions().pipe(getFirstCompletedRemoteData()),
+      this.collectionOptions(directoryId),
+    ]).pipe(
+      map(([browseDefListRD, collectionOptions]: [RemoteData<PaginatedList<BrowseDefinition>>, ComColPageNavOption[]]) => [
+        { id: 'search', label: 'collection.page.browse.search.head', routerLink: `${directoryRoute}/search` },
+        ...collectionOptions,
+        ...(browseDefListRD.hasSucceeded ? browseDefListRD.payload.page : []).map((config: BrowseDefinition) => ({
+          id: `browse_${config.id}`,
+          label: `browse.comcol.by.${config.id}`,
+          routerLink: `${directoryRoute}/browse/${config.id}`,
+        })),
+      ]
+        .filter((option) => !HIDDEN_OPTION_IDS.includes(option.id))
+        .map((option) => RELABELED_OPTIONS[option.id] ? { ...option, label: RELABELED_OPTIONS[option.id] } : option),
+      ),
     );
 
-    let comColRoute: string;
-    if (this.contentType === 'collection') {
-      comColRoute = getCollectionPageRoute(this.id);
-    } else if (this.contentType === 'community') {
-      comColRoute = getCommunityPageRoute(this.id);
-    }
-
+    // Adresse sans onglet : ouverte sur sa recherche (defaultBrowseTab: search).
     this.subs.push(combineLatest([
       this.allOptions$,
       this.router.events.pipe(
@@ -161,29 +140,34 @@ export class ComcolPageBrowseByComponent extends BaseComponent implements OnInit
         distinctUntilChanged(),
       ),
     ]).subscribe(([navOptions, url]: [ComColPageNavOption[], string]) => {
-      for (const option of navOptions) {
-        if (url?.split('?')[0] === comColRoute && option.id === this.appConfig[this.contentType].defaultBrowseTab) {
-          void this.router.navigate([option.routerLink], { queryParams: option.params, replaceUrl: true });
-          break;
-        } else if (option.routerLink === url?.split('?')[0]) {
-          this.currentOption$.next(option);
-          break;
-        }
+      const path = url?.split('?')[0];
+      if (path === ownRoute) {
+        void this.router.navigate([`${ownRoute}/search`], { replaceUrl: true });
+        return;
+      }
+      const current = navOptions.find((option) => option.routerLink === path);
+      if (current) {
+        this.currentOption$.next(current);
       }
     }));
+  }
 
-    if (this.router.url?.split('?')[0] === comColRoute) {
-      this.allOptions$.pipe(
-        take(1),
-      ).subscribe((allOptions: ComColPageNavOption[]) => {
-        for (const option of allOptions) {
-          if (option.id === this.appConfig[this.contentType].defaultBrowseTab) {
-            this.currentOption$.next(option);
-            void this.router.navigate([option.routerLink], { queryParams: option.params });
-            break;
-          }
-        }
-      });
-    }
+  private collectionOptions(directoryId: string): Observable<ComColPageNavOption[]> {
+    return this.collectionService.findByParent(directoryId, { elementsPerPage: 20 }).pipe(
+      getFirstCompletedRemoteData(),
+      map((rd) => (rd.hasSucceeded ? rd.payload.page : [])
+        .map((collection: Collection) => ({ collection, type: collection.firstMetadataValue('dspace.entity.type') }))
+        .sort((a, b) => this.collectionRank(a.type) - this.collectionRank(b.type))
+        .map(({ collection, type }): ComColPageNavOption => ({
+          id: `collection_${collection.uuid}`,
+          label: COLLECTION_TAB_LABELS[type] ?? this.dsoNameService.getName(collection),
+          routerLink: `${getCollectionPageRoute(collection.uuid)}/search`,
+        }))),
+    );
+  }
+
+  private collectionRank(type: string): number {
+    const rank = COLLECTION_TAB_ORDER.indexOf(type);
+    return rank === -1 ? COLLECTION_TAB_ORDER.length : rank;
   }
 }
