@@ -7644,7 +7644,9 @@
 
   "papyrus.annuaires.search-form.placeholder": "Search the directory",
 
-  "papyrus.annuaires.directory-search.placeholder": "Search the Research Profiles Directory",
+  "papyrus.annuaires.directory-search.placeholder": "Search for a person, an area of expertise...",
+
+  "papyrus.annuaires.directory-search.tooltip": "Search the Research Profiles Directory",
 
   "papyrus.annuaires.browse.search-form.placeholder": "Search the directory",
 

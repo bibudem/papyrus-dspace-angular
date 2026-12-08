@@ -12,7 +12,7 @@
   <button type="button" class="directory-search__button"
           [attr.aria-label]="(expanded ? 'nav.search.button' : 'papyrus.annuaires.search-form.placeholder') | translate"
           [attr.aria-expanded]="expanded"
-          [title]="expanded ? '' : ('papyrus.annuaires.directory-search.placeholder' | translate)"
+          [title]="expanded ? '' : ('papyrus.annuaires.directory-search.tooltip' | translate)"
           (click)="onButtonClick()">
     <i class="fas fa-search" aria-hidden="true"></i>
   </button>
