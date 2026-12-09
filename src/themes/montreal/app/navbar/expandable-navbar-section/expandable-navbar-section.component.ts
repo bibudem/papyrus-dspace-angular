@@ -20,7 +20,7 @@ import {
   BROWSE_SECTION_TEXT,
   COMMUNITY_LIST_SECTION_TEXT,
   getSectionText,
-} from '../navbar-sections';
+} from '../../local/navbar-sections';
 
 /**
  * Section dépliable du menu : « Parcourir » commence par le lien « Communautés et collections ».

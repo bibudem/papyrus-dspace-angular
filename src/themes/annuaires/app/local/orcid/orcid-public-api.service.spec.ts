@@ -10,7 +10,7 @@ import {
   tick,
 } from '@angular/core/testing';
 
-import { REQUEST } from '../../../../express.tokens';
+import { REQUEST } from '../../../../../express.tokens';
 import {
   OrcidPublicApiService,
   OrcidResearcherProfile,

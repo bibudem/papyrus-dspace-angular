@@ -4,8 +4,8 @@ import {
   BaseRouteReuseStrategy,
 } from '@angular/router';
 
-import { COLLECTION_MODULE_PATH } from '../../../../app/collection-page/collection-page-routing-paths';
-import { COMMUNITY_MODULE_PATH } from '../../../../app/community-page/community-page-routing-paths';
+import { COLLECTION_MODULE_PATH } from '../../../../../app/collection-page/collection-page-routing-paths';
+import { COMMUNITY_MODULE_PATH } from '../../../../../app/community-page/community-page-routing-paths';
 
 const COMCOL_MODULE_PATHS = [COLLECTION_MODULE_PATH, COMMUNITY_MODULE_PATH];
 

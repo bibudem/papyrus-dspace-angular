@@ -24,8 +24,8 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
-import { DefaultSortSearchConfigurationService } from '../../search-page/default-sort-search-configuration.service';
-import { isOrgUnitCollection } from '../org-unit-collection';
+import { DefaultSortSearchConfigurationService } from '../../local/search/default-sort-search-configuration.service';
+import { isOrgUnitCollection } from '../../local/utils/org-unit-collection';
 
 export const ANNUAIRES_SEARCH_PLACEHOLDER = 'papyrus.annuaires.search-form.placeholder';
 

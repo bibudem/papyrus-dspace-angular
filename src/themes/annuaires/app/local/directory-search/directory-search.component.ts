@@ -18,7 +18,7 @@ import {
   APP_CONFIG,
   AppConfig,
 } from '../../../../../config/app-config.interface';
-import { getDirectoryUuid } from '../../../../montreal/app/shared/directory-route';
+import { getDirectoryUuid } from '../../../../montreal/app/local/directory-route';
 
 /**
  * Loupe du répertoire, sur le modèle de la recherche de l'en-tête DSpace (ds-search-navbar) :

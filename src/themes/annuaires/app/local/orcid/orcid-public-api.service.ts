@@ -36,7 +36,7 @@ import {
   toArray,
 } from 'rxjs/operators';
 
-import { REQUEST } from '../../../../express.tokens';
+import { REQUEST } from '../../../../../express.tokens';
 
 /** Membre UdeM affiché dans la liste paginée. */
 export interface OrcidMember {

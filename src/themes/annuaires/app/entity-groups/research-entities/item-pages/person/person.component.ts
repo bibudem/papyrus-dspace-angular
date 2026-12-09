@@ -52,21 +52,21 @@ import { ThemedLoadingComponent } from '../../../../../../../app/shared/loading/
 import { MetadataFieldWrapperComponent } from '../../../../../../../app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
-import { getOrcidId } from '../../../../orcid-members/orcid-id';
-import { OrcidPersonEnrichmentComponent } from '../../../../orcid-members/orcid-person-enrichment/orcid-person-enrichment.component';
-import { hasPresentationContent } from '../../../../orcid-members/orcid-profile-content';
+import { getOrcidId } from '../../../../local/orcid/orcid-id';
+import { OrcidPersonEnrichmentComponent } from '../../../../local/orcid/orcid-person-enrichment/orcid-person-enrichment.component';
+import { hasPresentationContent } from '../../../../local/orcid/orcid-profile-content';
 import {
   OrcidPublicApiService,
   OrcidResearcherProfile,
-} from '../../../../orcid-members/orcid-public-api.service';
-import { PersonFundingsComponent } from '../../../../person-fundings/person-fundings.component';
+} from '../../../../local/orcid/orcid-public-api.service';
+import { PersonFundingsComponent } from '../../../../local/person-fundings/person-fundings.component';
 import {
   NO_FUNDINGS,
   PersonFundings,
   PersonFundingsService,
-} from '../../../../person-fundings/person-fundings.service';
-import { isInactivePerson } from '../../../../shared/udem-status';
-import { getPersonDisplayName } from '../../person-name';
+} from '../../../../local/person-fundings/person-fundings.service';
+import { getPersonDisplayName } from '../../../../local/utils/person-name';
+import { isInactivePerson } from '../../../../local/utils/udem-status';
 
 type ProfileTabId = 'presentation' | 'works' | 'fundings' | 'publications';
 

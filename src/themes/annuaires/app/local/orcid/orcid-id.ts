@@ -1,4 +1,4 @@
-import { Item } from '../../../../app/core/shared/item.model';
+import { Item } from '../../../../../app/core/shared/item.model';
 
 /** Champs DSpace qui portent l'ORCID iD, par ordre de priorité. */
 const ORCID_METADATA_KEYS = ['dspace.author.orcid', 'person.identifier.orcid'];

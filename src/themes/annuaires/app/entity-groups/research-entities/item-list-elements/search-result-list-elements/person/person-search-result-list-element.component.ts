@@ -25,8 +25,8 @@ import { listableObjectComponent } from '../../../../../../../../app/shared/obje
 import { TruncatableComponent } from '../../../../../../../../app/shared/truncatable/truncatable.component';
 import { TruncatablePartComponent } from '../../../../../../../../app/shared/truncatable/truncatable-part/truncatable-part.component';
 import { ThemedThumbnailComponent } from '../../../../../../../../app/thumbnail/themed-thumbnail.component';
-import { getOrcidId } from '../../../../../orcid-members/orcid-id';
-import { isInactivePerson } from '../../../../../shared/udem-status';
+import { getOrcidId } from '../../../../../local/orcid/orcid-id';
+import { isInactivePerson } from '../../../../../local/utils/udem-status';
 
 /** Carte « chercheur·euse » (vue liste) : unité d'affiliation (ou mention de profil inactif) et badge ORCID. */
 @listableObjectComponent('PersonSearchResult', ViewMode.ListElement, Context.Any, 'annuaires')

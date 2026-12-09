@@ -4,9 +4,9 @@ import {
 } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { DSpaceObjectDataService } from '../../../../app/core/data/dspace-object-data.service';
-import { Collection } from '../../../../app/core/shared/collection.model';
-import { getFirstCompletedRemoteData } from '../../../../app/core/shared/operators';
+import { DSpaceObjectDataService } from '../../../../../app/core/data/dspace-object-data.service';
+import { Collection } from '../../../../../app/core/shared/collection.model';
+import { getFirstCompletedRemoteData } from '../../../../../app/core/shared/operators';
 
 /**
  * Vrai si l'identifiant désigne une collection d'entités OrgUnit (« Unités académiques »).

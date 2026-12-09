@@ -22,7 +22,7 @@ import {
   startWith,
 } from 'rxjs/operators';
 
-import { Item } from '../../../../../app/core/shared/item.model';
+import { Item } from '../../../../../../app/core/shared/item.model';
 import { getOrcidId } from '../orcid-id';
 import { hasFrenchBiography } from '../orcid-profile-content';
 import {

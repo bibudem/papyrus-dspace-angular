@@ -39,7 +39,7 @@ import {
   ComColPageNavOption,
 } from '../../../../../../app/shared/comcol/comcol-page-browse-by/comcol-page-browse-by.component';
 import { isNotEmpty } from '../../../../../../app/shared/empty.util';
-import { getDirectoryUuid } from '../../../../../montreal/app/shared/directory-route';
+import { getDirectoryUuid } from '../../../../../montreal/app/local/directory-route';
 
 /**
  * Onglets « Parcourir » masqués : peu pertinents pour un annuaire de personnes/unités (filtrage côté client,

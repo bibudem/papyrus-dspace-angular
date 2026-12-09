@@ -21,12 +21,12 @@ import { slideMobileNav } from '../../../../app/shared/animations/slide';
 import { WidthCategory } from '../../../../app/shared/host-window.service';
 import { MenuSection } from '../../../../app/shared/menu/menu-section.model';
 import { APP_CONFIG } from '../../../../config/app-config.interface';
-import { getDirectoryRoute } from '../shared/directory-route';
+import { getDirectoryRoute } from '../local/directory-route';
 import {
   BROWSE_SECTION_TEXT,
   COMMUNITY_LIST_SECTION_TEXT,
   getSectionText,
-} from './navbar-sections';
+} from '../local/navbar-sections';
 
 /**
  * Menu principal : Parcourir, Déposer, sections DSpace restantes, Répertoire, À propos.

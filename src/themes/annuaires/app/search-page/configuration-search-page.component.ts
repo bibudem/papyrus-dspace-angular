@@ -22,8 +22,8 @@ import { ThemedSearchSidebarComponent } from '../../../../app/shared/search/sear
 import { ThemedSearchFormComponent } from '../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../app/shared/view-mode-switch/view-mode-switch.component';
+import { DefaultSortSearchConfigurationService } from '../local/search/default-sort-search-configuration.service';
 import { ANNUAIRES_SEARCH_PLACEHOLDER } from '../shared/search/search.component';
-import { DefaultSortSearchConfigurationService } from './default-sort-search-configuration.service';
 
 /** Publications d'une fiche (ds-tabbed-related-entities-search) : affichées en liste seulement. */
 const LIST_ONLY_CONFIGURATIONS = ['default-relationships'];

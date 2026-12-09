@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 
-import { SortOptions } from '../../../../app/core/cache/models/sort-options.model';
-import { SearchConfigurationService } from '../../../../app/core/shared/search/search-configuration.service';
-import { SearchConfig } from '../../../../app/core/shared/search/search-filters/search-config.model';
+import { SortOptions } from '../../../../../app/core/cache/models/sort-options.model';
+import { SearchConfigurationService } from '../../../../../app/core/shared/search/search-configuration.service';
+import { SearchConfig } from '../../../../../app/core/shared/search/search-filters/search-config.model';
 
 /**
  * DSpace prend comme tri par défaut le premier tri de la configuration backend. Ce service place en tête

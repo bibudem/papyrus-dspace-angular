@@ -7,7 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { HomeNewsComponent as BaseComponent } from '../../../../../app/home-page/home-news/home-news.component';
 import { APP_CONFIG } from '../../../../../config/app-config.interface';
-import { getDirectoryRoute } from '../../shared/directory-route';
+import { getDirectoryRoute } from '../../local/directory-route';
 
 /**
  * Bandeau d'accueil : présentation de Papyrus et boutons de dépôt et du Répertoire.

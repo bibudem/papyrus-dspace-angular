@@ -27,9 +27,9 @@ import { BreadcrumbsComponent as BaseComponent } from '../../../../app/breadcrum
 import { RouteService } from '../../../../app/core/services/route.service';
 import { ThemedResultsBackButtonComponent } from '../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { VarDirective } from '../../../../app/shared/utils/var.directive';
-import { toGivenFamilyOrder } from '../entity-groups/research-entities/person-name';
-import { DirectorySearchComponent } from '../shared/directory-search/directory-search.component';
-import { PageScrollComponent } from '../shared/page-scroll/page-scroll.component';
+import { DirectorySearchComponent } from '../local/directory-search/directory-search.component';
+import { PageScrollComponent } from '../local/page-scroll/page-scroll.component';
+import { toGivenFamilyOrder } from '../local/utils/person-name';
 
 /**
  * Fil d'Ariane du thème "annuaires" : bandeau « Répertoire », avec la loupe du répertoire et le bouton

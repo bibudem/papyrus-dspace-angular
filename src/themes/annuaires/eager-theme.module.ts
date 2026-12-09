@@ -13,10 +13,10 @@ import { OrgUnitSearchResultListElementComponent } from './app/entity-groups/res
 import { PersonSearchResultListElementComponent } from './app/entity-groups/research-entities/item-list-elements/search-result-list-elements/person/person-search-result-list-element.component';
 import { OrgUnitComponent } from './app/entity-groups/research-entities/item-pages/org-unit/org-unit.component';
 import { PersonComponent } from './app/entity-groups/research-entities/item-pages/person/person.component';
+import { ComcolRouteReuseStrategy } from './app/local/routing/comcol-route-reuse.strategy';
 import { ConfigurationSearchPageComponent } from './app/search-page/configuration-search-page.component';
 import { BrowseByComponent } from './app/shared/browse-by/browse-by.component';
 import { ComcolPageBrowseByComponent } from './app/shared/comcol/comcol-page-browse-by/comcol-page-browse-by.component';
-import { ComcolRouteReuseStrategy } from './app/shared/comcol-route-reuse.strategy';
 import { SearchComponent } from './app/shared/search/search.component';
 import { SearchFiltersComponent } from './app/shared/search/search-filters/search-filters.component';
 
