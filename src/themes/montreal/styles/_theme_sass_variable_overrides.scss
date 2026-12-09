@@ -8,7 +8,6 @@
 ---------------------------------------------------------- */
 @import './_variables_papyrus.scss';
 
-
 $theme-colors: (
   primary: $green,
   secondary: $greensecondary,
@@ -22,10 +21,7 @@ $theme-colors: (
 
 $link-color: map-get($theme-colors, info) !default;
 
-// Ajoutez ici de nouvelles couleurs sémantiques (inutile d'y remettre celles déjà définies plus haut)
-// Couleurs propres à la palette Papyrus, déjà utilisées ailleurs dans le thème (badges,
-// liens, textes, etc.) : on les rend disponibles comme vraies couleurs Bootstrap
-// (ex. .bg-darkgreen, .text-redorange, .btn-ligthblue) plutôt que codées en dur partout.
+// Couleurs de la palette Papyrus exposées comme couleurs Bootstrap (.bg-darkgreen, .text-redorange…)
 $theme-custom-semantic-colors: (
   darkgreen:  $darkgreen,
   redorange:  $redorange,
@@ -34,9 +30,8 @@ $theme-custom-semantic-colors: (
 ) !default;
 
 /* -------------------------------------------------------
-   Popup de consentement aux cookies (bibliothèque Orejime)
-   Ces variables sont définies "!default" par Orejime lui-même ;
-   comme ce fichier est importé avant lui, nos valeurs l'emportent.
+   Popup de consentement aux cookies (Orejime)
+   Variables !default d'Orejime : ce fichier est importé avant lui, nos valeurs l'emportent.
 ---------------------------------------------------------- */
 $orejime-green: $green;       // bouton "Accepter"
 $orejime-blue: $greensecondary; // bouton "Personnaliser"

@@ -4,9 +4,9 @@
   --ds-expandable-navbar-height: calc(100vh - var(--ds-header-height));
 
   div#header-navbar-wrapper {
-    // The header-navbar-wrapper should not have a z-index, otherwise it would cover the media viewer despite its higher z-index
-    position: relative; // required by the mobile collapsible navbar
-    border-bottom: var(--ds-header-navbar-border-bottom-style); // gets covered by mobile navbar wrapper, when open
+    // Pas de z-index ici : l'en-tête couvrirait la visionneuse média malgré le z-index plus élevé de celle-ci.
+    position: relative; // requis par le menu mobile
+    border-bottom: var(--ds-header-navbar-border-bottom-style); // masquée par le menu mobile ouvert
 
     // Voile sous le menu mobile ouvert ; un toucher le referme.
     .mobile-navbar-backdrop {
@@ -37,7 +37,7 @@
     }
   }
 
-  /* MENU ITEMS */
+  // Entrées du menu
 
   ::ng-deep {
     .ds-menu-item, .ds-menu-toggler-wrapper {
@@ -51,45 +51,8 @@
         color: var(--ds-navbar-link-color-hover) !important;
       }
     }
-    
-    nav#desktop-navbar { // in header component
-      #main-site-navigation {
-        /* Desktop menu */
 
-        a#papyrus-signature:hover {
-          color: var(--ds-navbar-link-color) !important;
-        }
-
-        // @include media-breakpoint-up(md) {
-          padding-top: 38px;
-        // }
-
-        .ds-menu-item-wrapper, .ds-menu-item, .ds-menu-toggler-wrapper {
-          // fill navbar height (required by dropdown menus) and center content
-          display: flex;
-          align-items: center;
-          height: 100%;
-          padding-right: 5px;
-        }
-        a.ds-menu-item {
-          // define here the style for top-level navbar menu items
-          padding: var(--ds-navbar-item-vertical-padding) var(--ds-navbar-item-horizontal-padding);
-        }
-
-        /* desktop submenu */
-
-        .dropdown-menu {
-          .ds-menu-item {
-            // define here the style for second-level navbar menu items
-            padding: var(--ds-navbar-dropdown-item-vertical-padding) var(--ds-navbar-dropdown-item-horizontal-padding);
-          }
-        }
-
-      }
-    }
-
-    nav#collapsible-mobile-navbar { // in header-navbar-wrapper component
-
+    nav#collapsible-mobile-navbar {
       border-top: var(--ds-expandable-navbar-border-top-style);
       padding-top: var(--ds-expandable-navbar-padding-top);
 
@@ -157,19 +120,6 @@
           white-space: normal;
         }
       }
-
-      #main-site-navigation {
-        a#papyrus-signature {
-          color: var(--ds-navbar-link-color) !important;
-          &:hover {
-            color: var(--ds-navbar-link-color) !important;
-          }
-        }
-        a.ds-menu-item {
-          padding: var(--ds-expandable-navbar-item-vertical-padding) 0;
-        }
-      }
-
     }
   }
 }

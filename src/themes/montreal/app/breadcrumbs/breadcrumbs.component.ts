@@ -13,14 +13,22 @@ import { BreadcrumbsComponent as BaseComponent } from '../../../../app/breadcrum
 import { VarDirective } from '../../../../app/shared/utils/var.directive';
 
 /**
- * Component representing the breadcrumbs of a page
+ * Fil d'Ariane du thème.
  */
 @Component({
   selector: 'ds-themed-breadcrumbs',
   templateUrl: 'breadcrumbs.component.html',
   styleUrls: ['breadcrumbs.component.scss'],
-  standalone: true,
-  imports: [VarDirective, NgIf, NgTemplateOutlet, NgFor, RouterLink, NgbTooltipModule, AsyncPipe, TranslateModule],
+  imports: [
+    AsyncPipe,
+    NgbTooltipModule,
+    NgFor,
+    NgIf,
+    NgTemplateOutlet,
+    RouterLink,
+    TranslateModule,
+    VarDirective,
+  ],
 })
 export class BreadcrumbsComponent extends BaseComponent {
 }

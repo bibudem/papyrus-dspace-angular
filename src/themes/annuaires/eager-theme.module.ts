@@ -22,7 +22,8 @@ import { SearchFiltersComponent } from './app/shared/search/search-filters/searc
 
 /**
  * Thème "annuaires" (annuaire des chercheurs UdeM), étend "montreal".
- * tsconfig.app.json ne compile que les *.module.ts des thèmes : tout composant thémé doit être importé ici.
+ * tsconfig.app.json ne compile que les *.module.ts des thèmes : tout composant thémé doit être importé ici
+ * ou dans lazy-theme.module.ts.
  */
 const ENTRY_COMPONENTS = [
   PersonSearchResultListElementComponent,

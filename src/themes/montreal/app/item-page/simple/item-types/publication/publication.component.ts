@@ -26,18 +26,16 @@ import { ItemPageUriFieldComponent } from '../../../../../../../app/item-page/si
 import { PublicationComponent as BaseComponent } from '../../../../../../../app/item-page/simple/item-types/publication/publication.component';
 import { ThemedMetadataRepresentationListComponent } from '../../../../../../../app/item-page/simple/metadata-representation-list/themed-metadata-representation-list.component';
 import { RelatedItemsComponent } from '../../../../../../../app/item-page/simple/related-items/related-items-component';
-import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
 import { MetadataFieldWrapperComponent } from '../../../../../../../app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
+import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
 
 /**
- * Fiche Publication (thème montreal, site-wide) : ajoute le champ URI (DOI, hasVersion,
- * relation, endorsement, review...) et l'affichage ORCID des auteurs/autrices, absents de la
- * fiche Publication de base. S'applique à toutes les publications du site, y compris celles
- * liées depuis l'annuaire des chercheurs (hors de la communauté « Corps professoral »,
- * donc non couvertes par le thème "annuaires").
+ * Fiche Publication de tout le site : champs URI (DOI, hasVersion, relation, endorsement,
+ * review…) et ORCID des auteurs et autrices, absents de la fiche du cœur.
+ * Couvre aussi les publications liées depuis le Répertoire, hors de la communauté du thème annuaires.
  */
 @listableObjectComponent('Publication', ViewMode.StandalonePage, Context.Any, 'montreal')
 @Component({
@@ -45,30 +43,29 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
   styleUrls: ['./publication.component.scss'],
   templateUrl: './publication.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   imports: [
-    NgIf,
-    NgFor,
-    ThemedResultsBackButtonComponent,
-    MiradorViewerComponent,
-    ThemedItemPageTitleFieldComponent,
-    DsoEditMenuComponent,
-    MetadataFieldWrapperComponent,
-    ThemedThumbnailComponent,
-    ThemedMediaViewerComponent,
-    ThemedFileSectionComponent,
-    ThemedMetadataRepresentationListComponent,
-    GenericItemPageFieldComponent,
-    RelatedItemsComponent,
-    ItemPageAbstractFieldComponent,
-    ItemPageUriFieldComponent,
-    CollectionsComponent,
-    RouterLink,
     AsyncPipe,
-    TranslateModule,
+    CollectionsComponent,
+    DsoEditMenuComponent,
+    GenericItemPageFieldComponent,
+    ItemPageAbstractFieldComponent,
     ItemPageCcLicenseFieldComponent,
-    KeyValuePipe,
     ItemPageOrcidFieldComponent,
+    ItemPageUriFieldComponent,
+    KeyValuePipe,
+    MetadataFieldWrapperComponent,
+    MiradorViewerComponent,
+    NgFor,
+    NgIf,
+    RelatedItemsComponent,
+    RouterLink,
+    ThemedFileSectionComponent,
+    ThemedItemPageTitleFieldComponent,
+    ThemedMediaViewerComponent,
+    ThemedMetadataRepresentationListComponent,
+    ThemedResultsBackButtonComponent,
+    ThemedThumbnailComponent,
+    TranslateModule,
   ],
 })
 export class PublicationComponent extends BaseComponent {

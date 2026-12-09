@@ -30,7 +30,6 @@ const DECLARATIONS = [
     StoreModule,
     StoreRouterConnectingModule,
     TranslateModule,
-    FormsModule,
     ...DECLARATIONS,
   ],
   providers: [

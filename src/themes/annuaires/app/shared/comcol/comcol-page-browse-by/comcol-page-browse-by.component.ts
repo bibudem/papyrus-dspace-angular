@@ -1,7 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
   Component,
-  Inject,
   inject,
   OnInit,
 } from '@angular/core';
@@ -40,10 +39,6 @@ import {
   ComColPageNavOption,
 } from '../../../../../../app/shared/comcol/comcol-page-browse-by/comcol-page-browse-by.component';
 import { isNotEmpty } from '../../../../../../app/shared/empty.util';
-import {
-  APP_CONFIG,
-  AppConfig,
-} from '../../../../../../config/app-config.interface';
 import { getDirectoryUuid } from '../../../../../montreal/app/shared/directory-route';
 
 /**
@@ -92,16 +87,10 @@ const COLLECTION_TAB_ORDER = Object.keys(COLLECTION_TAB_LABELS);
 })
 export class ComcolPageBrowseByComponent extends BaseComponent implements OnInit {
 
+  // BrowseService est privé dans la classe de base.
+  private readonly browseServiceRef = inject(BrowseService);
   private readonly collectionService = inject(CollectionDataService);
   private readonly dsoNameService = inject(DSONameService);
-
-  constructor(
-    @Inject(APP_CONFIG) appConfig: AppConfig,
-    router: Router,
-    private browseServiceRef: BrowseService,
-  ) {
-    super(appConfig, router, browseServiceRef);
-  }
 
   ngOnInit(): void {
     const directoryId = getDirectoryUuid(this.appConfig) ?? (this.contentType === 'community' ? this.id : undefined);

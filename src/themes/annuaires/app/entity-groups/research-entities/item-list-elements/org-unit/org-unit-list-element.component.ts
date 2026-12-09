@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import {
   Component,
   OnInit,
@@ -22,9 +21,7 @@ import { TruncatableComponent } from '../../../../../../../app/shared/truncatabl
   selector: 'ds-org-unit-list-element',
   styleUrls: ['./org-unit-list-element.component.scss'],
   templateUrl: './org-unit-list-element.component.html',
-  standalone: true,
   imports: [
-    AsyncPipe,
     RouterLink,
     TruncatableComponent,
   ],

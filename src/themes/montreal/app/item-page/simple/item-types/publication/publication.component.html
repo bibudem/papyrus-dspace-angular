@@ -17,7 +17,6 @@
 
 <hr>
 
-<!-- dcterms.alternative -->
 <div class="d-flex flex-row">
   <div class="alternative_title">
     <ds-generic-item-page-field [item]="object"
@@ -50,7 +49,6 @@
     </div>
     <ds-item-page-file-section [item]="object"></ds-item-page-file-section>
 
-    <!-- dc.date.issued-->
     <ds-generic-item-page-field [item]="object"
       [fields]="['dc.date.issued']"
       [label]="'item.page.date.issued' | translate">
@@ -76,12 +74,10 @@
       [item]="object">
     </ds-item-page-orcid-field>
 
-    <!-- dc.contributor -->
     <ds-generic-item-page-field [item]="object"
       [fields]="['dc.contributor']"
       [label]="'item.page.contributor'">
     </ds-generic-item-page-field>
-    <!-- dc.contributor.advisor -->
     <ds-metadata-representation-list class="ds-item-page-mixed-author-field"
       [parentItem]="object"
       [itemType]="'Person'"
@@ -89,7 +85,7 @@
       [label]="'item.page.advisor' | translate">
     </ds-metadata-representation-list>
 
-    <!-- openaire metadata fields -->
+    <!-- Champs OpenAIRE -->
     <ds-generic-item-page-field [item]="object"
     [fields]="['oaire.citationTitle']"
     [label]="'item.page.citationTitle' | translate">
@@ -112,7 +108,6 @@
       [label]="'item.page.publisher' | translate">
     </ds-generic-item-page-field>
 
-    <!-- etd.degree.level -->
     <ds-generic-item-page-field [item]="object"
       [fields]="['etd.degree.level']"
       [label]="'item.page.degree.level' | translate">
@@ -197,8 +192,7 @@
       [label]="'item.page.uri'">
     </ds-item-page-uri-field>
 
-    <!-- dc.identifier.doi -->
-    <!-- If value is not a URL hardcode the doi address, otherwise use item-page-uri component -->
+    <!-- DOI sans URL : lien construit vers doi.org ; sinon ds-item-page-uri-field -->
     <ng-container *ngIf="object.metadata['dc.identifier.doi']">
         <div *ngFor="let dois of object.metadata['dc.identifier.doi'] | keyvalue">
           <ng-container *ngIf="!dois.value.value.includes('http'); else showIdentifierDoiCustom">
@@ -227,7 +221,6 @@
     [label]="'item.page.relation'">
     </ds-item-page-uri-field>
 
-    <!--U de M request for non-URI field for license -->
     <ds-item-page-collections [item]="object">
     </ds-item-page-collections>
     <ds-item-page-uri-field [item]="object"

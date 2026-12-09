@@ -1,8 +1,3 @@
-import {
-  AsyncPipe,
-  NgClass,
-  NgIf,
-} from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,11 +15,7 @@ import { TruncatablePartComponent } from '../../../../../../../../app/shared/tru
   selector: 'ds-org-unit-search-result-list-element',
   styleUrls: ['./org-unit-search-result-list-element.component.scss'],
   templateUrl: './org-unit-search-result-list-element.component.html',
-  standalone: true,
   imports: [
-    AsyncPipe,
-    NgClass,
-    NgIf,
     RouterLink,
     TranslateModule,
     TruncatableComponent,

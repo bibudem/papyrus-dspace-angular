@@ -1,18 +1,16 @@
-@import '../../../../../../../styles/variables.scss';
-
-.alternative_title{
+.alternative_title {
   font-style: italic;
 }
 
-#abstract{
-  width: 100%;        // Make the abstract field take up the full width available
-  max-width: 100%;    // Ensure it doesn't get constrained by any parent width
-  word-wrap: break-word; // Make sure long words don't overflow
-  line-height: 1.6;   // Adjust line height for better readability
-  text-align: justify!important; // Justify text
+#abstract {
+  width: 100%;
+  max-width: 100%;
+  word-wrap: break-word;
+  line-height: 1.6;
+  text-align: justify !important;
 }
 
-.item-type{
+.item-type {
   font-weight: bold;
 }
 
@@ -23,6 +21,7 @@ h2 {
 .simple-view-element {
   margin-bottom: 15px;
 }
+
 .simple-view-element-header {
   font-size: 1.25rem;
 }

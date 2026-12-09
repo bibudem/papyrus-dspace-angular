@@ -13,9 +13,7 @@ import {
 
 import { PersonFundings } from './person-fundings.service';
 
-/**
- * Liste des financements d'une personne (Synchro Recherche)
- */
+/** Liste des financements d'une personne (Synchro Recherche). */
 @Component({
   selector: 'ds-person-fundings',
   changeDetection: ChangeDetectionStrategy.OnPush,

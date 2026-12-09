@@ -17,15 +17,27 @@ import { TruncatableComponent } from '../../../../../../../../../app/shared/trun
 import { TruncatablePartComponent } from '../../../../../../../../../app/shared/truncatable/truncatable-part/truncatable-part.component';
 import { ThemedThumbnailComponent } from '../../../../../../../../../app/thumbnail/themed-thumbnail.component';
 
+/**
+ * Résultat de recherche d'un item ou d'une publication : auteurs avant l'éditeur et la date
+ * (ordre inverse du cœur).
+ */
 @listableObjectComponent('PublicationSearchResult', ViewMode.ListElement, Context.Any, 'montreal')
 @listableObjectComponent(ItemSearchResult, ViewMode.ListElement, Context.Any, 'montreal')
 @Component({
   selector: 'ds-item-search-result-list-element',
   styleUrls: ['./item-search-result-list-element.component.scss'],
   templateUrl: './item-search-result-list-element.component.html',
-  standalone: true,
-  imports: [NgIf, RouterLink, ThemedThumbnailComponent, NgClass, ThemedBadgesComponent, TruncatableComponent, TruncatablePartComponent, NgFor, AsyncPipe],
-
+  imports: [
+    AsyncPipe,
+    NgClass,
+    NgFor,
+    NgIf,
+    RouterLink,
+    ThemedBadgesComponent,
+    ThemedThumbnailComponent,
+    TruncatableComponent,
+    TruncatablePartComponent,
+  ],
 })
 export class ItemSearchResultListElementComponent extends BaseComponent {
 }

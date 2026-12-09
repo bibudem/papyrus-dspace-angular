@@ -1,16 +1,14 @@
 @charset "UTF-8";
 
-// Import the custom fonts avec support des caractères français
+// Polices Figtree et Lora, avec le latin étendu pour le français
 @import 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&subset=latin,latin-ext&display=swap';
 @import 'https://fonts.googleapis.com/css2?family=Lora:wght@400;600&subset=latin,latin-ext&display=swap';
 
-// Configure Bootstrap to use these fonts
-// $font-family-sans-serif est désormais définie dans _variables_papyrus.scss (importée ci-dessous).
+// $font-family-sans-serif est dans _variables_papyrus.scss, partagé avec le thème annuaires.
 $font-family-serif: 'Lora', Georgia, 'Times New Roman', Times, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
 /* -------------------------------------------------------
    Importation des styles globaux
 ---------------------------------------------------------- */
-// Importation des styles globaux de base
 @import '../../../styles/_global-styles.scss';
 
 /* -------------------------------------------------------
@@ -33,11 +31,6 @@ $font-family-serif: 'Lora', Georgia, 'Times New Roman', Times, serif, "Apple Col
   color:$gray-800;
   font-family: $font-family-serif;
 }
-
-// Ability to hide the alert banner
-// ds-system-wide-alert-banner {
-//   display: none;
-// }
 
 .facet-filter, .setting-option {
   background-color: rgba($gray-100, 0.5);
@@ -66,13 +59,12 @@ $font-family-serif: 'Lora', Georgia, 'Times New Roman', Times, serif, "Apple Col
   margin-bottom: 2rem !important;
 }
 
-// Fil d'Ariane (src/app/breadcrumbs) : sans ce margin-top, il colle directement sous la
-// barre de menu principale sur toutes les pages (communauté, collection, item...).
+// Fil d'Ariane : sans cet espace, il colle au menu principal sur toutes les pages.
 .nav-breadcrumb {
   margin-top: 0.75rem;
 }
 
-// Titre "Parcourir" au-dessus des filtres : mettre plus discret 
+// Titre « Parcourir » au-dessus des filtres, plus discret
 .comcol-browse-label {
   font-size: 1.25rem;
   font-weight: 600;
@@ -80,13 +72,9 @@ $font-family-serif: 'Lora', Georgia, 'Times New Roman', Times, serif, "Apple Col
   margin-bottom: 0.5rem;
 }
 
-// Badges des filtres appliqués (search-label.component.html) : Bootstrap leur applique
-// "text-capitalize" (une majuscule à CHAQUE mot), ce qui déforme les valeurs affichées
-// (ex. UUID "a44dfe20-..." → "A44dfe20-...", "professeur(e) titulaire" → "Professeur(E)
-// Titulaire"). On neutralise cette transformation pour afficher le texte tel quel.
+// Badges des filtres appliqués (search-label) : text-capitalize déformerait les valeurs
+// (UUID, « professeur(e) titulaire »). !important, comme dans l'utilitaire Bootstrap.
 .labels .badge.text-capitalize {
-  // Bootstrap définit text-transform: capitalize !important sur cette classe utilitaire :
-  // il faut donc aussi !important ici pour l'emporter.
   text-transform: none !important;
 }
 
@@ -156,11 +144,6 @@ a.lead:hover {
   color: $darkgreen;
 }
 
-/* Styles pour les badges */
-.badge-secondary {
-  background-color: var(--bs-primary);
-}
-
 nav#admin-sidebar a {
   color: $extralightgreen!important;
   text-decoration: none!important;
@@ -216,19 +199,6 @@ ngb-tooltip-window > .tooltip-inner > .text-muted {
 .nav-udem a {
   margin-right: 20px !important;
 }
-
-ds-file-download-link a.dont-break-out {
-  color: #0057AC;
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-ds-file-download-link a.dont-break-out:hover {
-  color: #00407F;
-  text-decoration: underline!important;
-}
-
-
 
 
 /* -------------------------------------------------------
@@ -396,7 +366,7 @@ ds-file-download-link a.dont-break-out:hover {
   color: $lightgreen;
 }
 // -------------------------------------------------------
-// Button Styles
+// Boutons
 // -------------------------------------------------------
 
 .btn {
@@ -483,67 +453,7 @@ ds-file-download-link a.dont-break-out:hover {
   }
 }
 
-// -------------------------------------------------------
-// Submission Form Styling - Added by Scholaris Team
-// -------------------------------------------------------
-.submission-form-hint {
-  padding: 2px;
-  border: 1px solid lightcoral;
-  border-image: none;
-  background-color: seashell;
-}
-
-.submission-form-hint-title {
-  margin-right: 0.3em;
-  margin-left: 0.3em;
-  font-family: monospace;
-  border: 1pt darkkhaki solid;
-}
-
-// Submission form spacing
-ds-dynamic-form-control-container[class*="col-sm"] {
-  margin-bottom: 25px;
-}
-
-ds-dynamic-form-control-container[class*="col-sm"] ds-dynamic-form-control-container[class*="col-sm"] {
-  margin-bottom: unset !important;
-}
-
-.form-group {
-  margin-bottom: 35px;
-  ds-dynamic-form-control-container[class*="col-sm"] {
-    margin-bottom: unset !important;
-   }
-}
-
-ds-dynamic-form-control-container[class*="d-none"],
-ds-dynamic-form-control-container[hidden] {
-  margin-bottom: unset !important;
-}
-
-@media (min-width: 992px) {
-  .modal-dialog:has(ds-create-item-parent-selector),
-  .modal-dialog:has(ds-create-collection-parent-selector),
-  .modal-dialog:has(ds-create-community-parent-selector),
-  .modal-dialog:has(ds-edit-collection-selector),
-  .modal-dialog:has(ds-edit-item-selector),
-  .modal-dialog:has(ds-edit-community-selector) {
-    max-width: 800px;
-  }
-}
-
-// -------------------------------------------------------
-// Expand the Pop-up Collection Box on the Search Results
-// Search Results Page  - Added by Scholaris Team
-// Example URL: http://localhost:4000/search?query=TEST&spc.page=1
-// -------------------------------------------------------
-@media (min-width: 1024px) {
-  .modal-content:has(ds-scope-selector-modal[_nghost-dspace-angular-c77]){
-    width: 150%;
-  }
-}
-
-// UdeM Addition For Description Changes
+// Liens dans la description du bandeau d'accueil
 p.section-description a {
   color: #3fc5c9!important;
 }
@@ -658,9 +568,8 @@ ds-dynamic-form-control-container[hidden] {
 // Popup de consentement aux cookies (Orejime)
 // -------------------------------------------------------
 
-// Bouton "Accepter" : --green1 (définie dans src/styles/_custom_variables.scss, #1c710a)
-// est trop sombre pour contraster sur le fond foncé du popup (bouton peu lisible).
-// On la réassigne ici avec une teinte de la palette Papyrus déjà bien visible sur fond foncé.
+// Bouton « Accepter » : --green1 (src/styles/_custom_variables.scss, #1c710a) manque
+// de contraste sur le fond foncé du popup ; on prend une teinte claire de la palette.
 :root {
   --green1: #{$lightgreen};
 }

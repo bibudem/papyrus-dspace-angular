@@ -17,7 +17,6 @@ import { TruncatablePartComponent } from '../../../../../../../../app/shared/tru
   selector: 'ds-org-unit-search-result-grid-element',
   styleUrls: ['../../../../../../../../app/entity-groups/research-entities/item-grid-elements/search-result-grid-elements/org-unit/org-unit-search-result-grid-element.component.scss'],
   templateUrl: './org-unit-search-result-grid-element.component.html',
-  standalone: true,
   animations: [focusShadow],
   imports: [
     AsyncPipe,

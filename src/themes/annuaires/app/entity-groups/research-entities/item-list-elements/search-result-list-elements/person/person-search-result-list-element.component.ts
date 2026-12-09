@@ -1,12 +1,7 @@
-import {
-  AsyncPipe,
-  NgClass,
-  NgFor,
-  NgIf,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   Component,
-  Inject,
+  inject,
   OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -20,7 +15,6 @@ import {
   map,
 } from 'rxjs/operators';
 
-import { DSONameService } from '../../../../../../../../app/core/breadcrumbs/dso-name.service';
 import { FindListOptions } from '../../../../../../../../app/core/data/find-list-options.model';
 import { RelationshipDataService } from '../../../../../../../../app/core/data/relationship-data.service';
 import { Context } from '../../../../../../../../app/core/shared/context.model';
@@ -29,13 +23,8 @@ import { ViewMode } from '../../../../../../../../app/core/shared/view-mode.mode
 import { PersonSearchResultListElementComponent as BaseComponent } from '../../../../../../../../app/entity-groups/research-entities/item-list-elements/search-result-list-elements/person/person-search-result-list-element.component';
 import { listableObjectComponent } from '../../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { TruncatableComponent } from '../../../../../../../../app/shared/truncatable/truncatable.component';
-import { TruncatableService } from '../../../../../../../../app/shared/truncatable/truncatable.service';
 import { TruncatablePartComponent } from '../../../../../../../../app/shared/truncatable/truncatable-part/truncatable-part.component';
 import { ThemedThumbnailComponent } from '../../../../../../../../app/thumbnail/themed-thumbnail.component';
-import {
-  APP_CONFIG,
-  AppConfig,
-} from '../../../../../../../../config/app-config.interface';
 import { getOrcidId } from '../../../../../orcid-members/orcid-id';
 import { isInactivePerson } from '../../../../../shared/udem-status';
 
@@ -47,9 +36,6 @@ import { isInactivePerson } from '../../../../../shared/udem-status';
   templateUrl: './person-search-result-list-element.component.html',
   imports: [
     AsyncPipe,
-    NgClass,
-    NgFor,
-    NgIf,
     RouterLink,
     ThemedThumbnailComponent,
     TranslateModule,
@@ -62,14 +48,7 @@ export class PersonSearchResultListElementComponent extends BaseComponent implem
   /** Nom de l'unité d'affiliation (relation isOrgUnitOfPerson), ou null. */
   affiliationName$: Observable<string | null>;
 
-  public constructor(
-    protected truncatableService: TruncatableService,
-    public dsoNameService: DSONameService,
-    @Inject(APP_CONFIG) protected appConfig: AppConfig,
-    private relationshipService: RelationshipDataService,
-  ) {
-    super(truncatableService, dsoNameService, appConfig);
-  }
+  private readonly relationshipService = inject(RelationshipDataService);
 
   ngOnInit(): void {
     super.ngOnInit();
@@ -93,13 +72,8 @@ export class PersonSearchResultListElementComponent extends BaseComponent implem
     return isInactivePerson(this.dso);
   }
 
+  /** Badge seulement, sans lien vers orcid.org. */
   get hasOrcid(): boolean {
-    return !!this.orcidUrl;
-  }
-
-  /** URL ORCID, ou null ; sert seulement à afficher le badge (pas de lien externe). */
-  get orcidUrl(): string | null {
-    const id = getOrcidId(this.dso);
-    return id ? `https://orcid.org/${id}` : null;
+    return !!getOrcidId(this.dso);
   }
 }

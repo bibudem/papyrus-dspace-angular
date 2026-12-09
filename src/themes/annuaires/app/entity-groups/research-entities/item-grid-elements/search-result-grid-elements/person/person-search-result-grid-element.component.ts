@@ -21,7 +21,6 @@ import { ThemedThumbnailComponent } from '../../../../../../../../app/thumbnail/
   selector: 'ds-person-search-result-grid-element',
   styleUrls: ['../../../../../../../../app/entity-groups/research-entities/item-grid-elements/search-result-grid-elements/person/person-search-result-grid-element.component.scss'],
   templateUrl: './person-search-result-grid-element.component.html',
-  standalone: true,
   animations: [focusShadow],
   imports: [
     AsyncPipe,

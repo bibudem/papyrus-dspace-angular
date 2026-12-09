@@ -12,11 +12,9 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { ThemedUserMenuComponent } from 'src/app/shared/auth-nav-menu/user-menu/themed-user-menu.component';
 
 import { NavbarComponent as BaseComponent } from '../../../../app/navbar/navbar.component';
 import { slideMobileNav } from '../../../../app/shared/animations/slide';
@@ -31,7 +29,7 @@ import {
 } from './navbar-sections';
 
 /**
- * Component representing the public navbar
+ * Menu principal : Parcourir, Déposer, sections DSpace restantes, Répertoire, À propos.
  */
 @Component({
   selector: 'ds-themed-navbar',
@@ -40,15 +38,12 @@ import {
   animations: [slideMobileNav],
   imports: [
     AsyncPipe,
-    NgbDropdownModule,
     NgClass,
     NgComponentOutlet,
     RouterLink,
     RouterLinkActive,
-    ThemedUserMenuComponent,
     TranslateModule,
   ],
-
 })
 export class NavbarComponent extends BaseComponent implements OnInit {
   isDropdownOpen = false;
@@ -58,14 +53,10 @@ export class NavbarComponent extends BaseComponent implements OnInit {
 
   readonly directoryRoute: string | null = getDirectoryRoute(inject(APP_CONFIG));
 
-  /**
-   * The "Browse" section, shown first in the menu
-   */
+  /** Section « Parcourir », affichée en premier. */
   browseSections$: Observable<MenuSection[]>;
 
-  /**
-   * The other DSpace sections (e.g. Statistics). "Communities & Collections" is shown inside "Browse".
-   */
+  /** Autres sections DSpace (ex. Statistiques) ; « Communautés et collections » est dans « Parcourir ». */
   otherSections$: Observable<MenuSection[]>;
 
   ngOnInit(): void {

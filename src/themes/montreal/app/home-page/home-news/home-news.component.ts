@@ -10,7 +10,7 @@ import { APP_CONFIG } from '../../../../../config/app-config.interface';
 import { getDirectoryRoute } from '../../shared/directory-route';
 
 /**
- * Component to render the news section on the home page
+ * Bandeau d'accueil : présentation de Papyrus et boutons de dépôt et du Répertoire.
  */
 @Component({
   selector: 'ds-themed-home-news',
@@ -24,6 +24,6 @@ import { getDirectoryRoute } from '../../shared/directory-route';
 export class HomeNewsComponent extends BaseComponent {
   readonly directoryRoute: string | null = getDirectoryRoute(inject(APP_CONFIG));
 
-  /** Description dépliée sur téléphone */
+  /** Description dépliée sur téléphone. */
   expanded = false;
 }

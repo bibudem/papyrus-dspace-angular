@@ -23,7 +23,7 @@ import {
 } from '../navbar-sections';
 
 /**
- * Expandable navbar section where the "Browse" menu starts with the "Communities & Collections" link
+ * Section dépliable du menu : « Parcourir » commence par le lien « Communautés et collections ».
  */
 @Component({
   selector: 'ds-themed-expandable-navbar-section',

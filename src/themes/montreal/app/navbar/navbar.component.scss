@@ -1,26 +1,8 @@
-.nav-bib {
-  margin-left: 35%;
-  margin-top: -50px;
-  padding-bottom: 40px;
-  width: 35%;
-}
-
 .dropdown-menu.show {
   display: block !important;
 }
 
-// UdeM Additions
-
-.btn-dark {
-  border-color: #dae0e5 !important;
-
-  &:hover {
-    border-color: #8a8f96 !important;
-  }
-}
-
 .nav-item.dropdown {
-
   position: relative;
   .dropdown-menu {
     position: absolute;
@@ -40,12 +22,11 @@
     opacity: 0;
 
     &.show {
-      max-height: 200px; /* Ajustez selon le contenu */
+      max-height: 200px;
       opacity: 1;
       padding: 0.5rem 0;
     }
   }
-
 }
 
 .dropdown-item {
@@ -65,8 +46,6 @@
     background-color: #f8f9fa;
   }
 }
-
-
 
 // Browse By Navbar Code Added by Team Scholaris
 .dropdown-menu {
@@ -88,7 +67,7 @@
 }
 
 .ds-menu-item-wrapper {
-  position: relative; // align dropdown menu with respect to this element
+  position: relative; // référence du menu déroulant
 }
 
 .dropdown-item {

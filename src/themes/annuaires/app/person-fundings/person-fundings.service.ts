@@ -66,9 +66,7 @@ export interface PersonFundings {
 
 export const NO_FUNDINGS: PersonFundings = { updatedAt: null, fundings: [] };
 
-/**
- * Service de récupération des financements d'une personne (Synchro Recherche), par courriel
- */
+/** Financements d'une personne (Synchro Recherche), recherchés par courriel. */
 @Injectable({ providedIn: 'root' })
 export class PersonFundingsService {
 

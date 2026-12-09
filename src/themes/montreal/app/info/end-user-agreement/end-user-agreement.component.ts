@@ -6,12 +6,17 @@ import { EndUserAgreementComponent as BaseComponent } from '../../../../../app/i
 import { EndUserAgreementContentComponent } from '../../../../../app/info/end-user-agreement/end-user-agreement-content/end-user-agreement-content.component';
 import { BtnDisabledDirective } from '../../../../../app/shared/btn-disabled.directive';
 
+// Gabarit et styles du cœur.
 @Component({
   selector: 'ds-themed-end-user-agreement',
   styleUrls: ['../../../../../app/info/end-user-agreement/end-user-agreement.component.scss'],
   templateUrl: '../../../../../app/info/end-user-agreement/end-user-agreement.component.html',
-  standalone: true,
-  imports: [EndUserAgreementContentComponent, FormsModule, TranslateModule, BtnDisabledDirective],
+  imports: [
+    BtnDisabledDirective,
+    EndUserAgreementContentComponent,
+    FormsModule,
+    TranslateModule,
+  ],
 })
 export class EndUserAgreementComponent extends BaseComponent {
 }

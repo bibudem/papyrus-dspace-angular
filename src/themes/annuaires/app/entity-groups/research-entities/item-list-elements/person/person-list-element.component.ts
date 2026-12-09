@@ -16,7 +16,6 @@ import { PersonSearchResultListElementComponent } from '../../item-list-elements
   selector: 'ds-person-list-element',
   styleUrls: ['../../../../../../../app/entity-groups/research-entities/item-list-elements/person/person-list-element.component.scss'],
   templateUrl: './person-list-element.component.html',
-  standalone: true,
   imports: [
     PersonSearchResultListElementComponent,
   ],

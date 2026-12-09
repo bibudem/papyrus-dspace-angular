@@ -1,7 +1,4 @@
-import {
-  AsyncPipe,
-  NgClass,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   Component,
   inject,
@@ -16,7 +13,7 @@ import { WidthCategory } from '../../../../app/shared/host-window.service';
 import { MenuService } from '../../../../app/shared/menu/menu.service';
 
 /**
- * This component represents a wrapper for the horizontal navbar and the header
+ * En-tête et menu ; sur mobile, le menu se déplie sous l'en-tête avec un voile qui le referme.
  */
 @Component({
   selector: 'ds-themed-header-navbar-wrapper',
@@ -25,7 +22,6 @@ import { MenuService } from '../../../../app/shared/menu/menu.service';
   animations: [slideMobileNav],
   imports: [
     AsyncPipe,
-    NgClass,
     ThemedHeaderComponent,
     ThemedNavbarComponent,
     TranslateModule,
@@ -35,6 +31,7 @@ export class HeaderNavbarWrapperComponent extends BaseComponent {
   /** Version mobile jusqu'à 991 px, comme l'en-tête et le menu. */
   maxMobileWidth = WidthCategory.MD;
 
+  // menuService est privé dans le composant du cœur.
   private readonly navMenuService = inject(MenuService);
 
   collapseMenu(): void {

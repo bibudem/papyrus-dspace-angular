@@ -1,4 +1,7 @@
-import { AsyncPipe, NgIf } from '@angular/common';
+import {
+  AsyncPipe,
+  NgIf,
+} from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,37 +15,36 @@ import { ThemedItemPageTitleFieldComponent } from '../../../../../../../app/item
 import { ItemPageUriFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/uri/item-page-uri-field.component';
 import { TabbedRelatedEntitiesSearchComponent } from '../../../../../../../app/item-page/simple/related-entities/tabbed-related-entities-search/tabbed-related-entities-search.component';
 import { RelatedItemsComponent } from '../../../../../../../app/item-page/simple/related-items/related-items-component';
-import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { DsoEditMenuComponent } from '../../../../../../../app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
 import { MetadataFieldWrapperComponent } from '../../../../../../../app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
+import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { ThemedResultsBackButtonComponent } from '../../../../../../../app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/themed-thumbnail.component';
 
 /**
- * Fiche OrgUnit (thème montreal, site-wide) : date de fondation, ville, pays,
- * identifiant ROR, site web, et liste des professeur-es de l'unité (isOrgUnitOfPerson).
+ * Fiche OrgUnit de tout le site : date de fondation, ville, pays, ROR, site web
+ * et professeur·es de l'unité (isOrgUnitOfPerson).
  */
 @listableObjectComponent('OrgUnit', ViewMode.StandalonePage, Context.Any, 'montreal')
 @Component({
   selector: 'ds-org-unit',
   styleUrls: ['./org-unit.component.scss'],
   templateUrl: './org-unit.component.html',
-  standalone: true,
   imports: [
     AsyncPipe,
-    NgIf,
-    RouterLink,
-    TranslateModule,
     DsoEditMenuComponent,
     GenericItemPageFieldComponent,
     ItemPageImgFieldComponent,
     ItemPageUriFieldComponent,
     MetadataFieldWrapperComponent,
+    NgIf,
     RelatedItemsComponent,
+    RouterLink,
     TabbedRelatedEntitiesSearchComponent,
     ThemedItemPageTitleFieldComponent,
     ThemedResultsBackButtonComponent,
     ThemedThumbnailComponent,
+    TranslateModule,
   ],
 })
 export class OrgUnitComponent extends BaseComponent {

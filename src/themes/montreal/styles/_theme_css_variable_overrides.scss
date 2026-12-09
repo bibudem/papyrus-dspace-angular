@@ -1,7 +1,4 @@
-// Override or add CSS variables for your theme here
-/* -------------------------------------------------------
-   Variables pour le thème vert
----------------------------------------------------------- */
+// Variables CSS du thème (palette verte Papyrus)
 @import './_variables_papyrus.scss';
 
 :root {
@@ -69,8 +66,6 @@
   --ds-notification-bg-danger: #{darken(adjust-hue($danger, -10), 10%)};
   --ds-notification-bg-info: #{darken(adjust-hue($info, -10), 10%)};
   --ds-notification-bg-warning: #{darken(adjust-hue($warning, -10), 10%)};
-  --ds-breadcrumb-link-color: #{$darkgreen};
-  --ds-breadcrumb-link-active-color: #{$green};
   --ds-breadcrumb-max-length: 200px;
 
   --ds-slider-handle-width: 18px;
