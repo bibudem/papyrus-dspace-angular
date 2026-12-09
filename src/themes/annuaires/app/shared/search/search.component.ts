@@ -29,8 +29,14 @@ import { isOrgUnitCollection } from '../org-unit-collection';
 
 export const ANNUAIRES_SEARCH_PLACEHOLDER = 'papyrus.annuaires.search-form.placeholder';
 
-/** Tris proposés dans les listes de profs du Répertoire : pertinence et nom de famille. */
-const DIRECTORY_SORT_FIELDS = ['score', 'person.familyName'];
+/**
+ * Tris proposés dans le Répertoire : pertinence et nom. La liste est reconnue au tri par nom que propose
+ * le backend (personnes ou unités académiques) ; les autres recherches gardent tous leurs tris.
+ */
+const DIRECTORY_SORT_FIELDS: Readonly<Record<string, string[]>> = {
+  'person.familyName': ['score', 'person.familyName'],
+  'organization.legalName': ['score', 'organization.legalName'],
+};
 
 /**
  * Recherche du répertoire : placeholder propre au répertoire plutôt que « Rechercher dans Papyrus ».
@@ -77,8 +83,11 @@ export class SearchComponent extends BaseComponent implements OnInit, DoCheck {
       this.searchFormPlaceholder = ANNUAIRES_SEARCH_PLACEHOLDER;
     }
     if (this.searchConfigService instanceof DefaultSortSearchConfigurationService) {
-      // Toutes les recherches du thème (communauté et collections), sauf la liste des unités académiques
-      this.searchConfigService.allowedSortFields = () => this.simpleList ? null : DIRECTORY_SORT_FIELDS;
+      // D'après les tris du backend, pas d'après la portée, parfois connue après leur calcul.
+      this.searchConfigService.allowedSortFields = (backendFields) => {
+        const nameField = backendFields.find((field) => DIRECTORY_SORT_FIELDS[field]);
+        return nameField ? DIRECTORY_SORT_FIELDS[nameField] : null;
+      };
     }
     super.ngOnInit();
   }

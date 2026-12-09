@@ -591,6 +591,8 @@
   "sorting.person.givenName.DESC": "Nom décroissant",
   "sorting.person.birthDate.ASC": "Date de naissance croissante",
   "sorting.person.birthDate.DESC": "Date de naissance décroissante",
+  "sorting.organization.legalName.ASC": "Nom de l'unité croissant",
+  "sorting.organization.legalName.DESC": "Nom de l'unité décroissant",
   "statistics.table.no-name": "(le nom de l'objet n'a pas pu être chargé)",
   "submission.general.back.submit": "Retour",
   "submission.import-external.source.dataciteProject": "DataCite",

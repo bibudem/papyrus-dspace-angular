@@ -15,12 +15,12 @@ export class DefaultSortSearchConfigurationService extends SearchConfigurationSe
 
   defaultSort: SortOptions | null = null;
 
-  /** Champs de tri à garder, ou null pour tous ; lu à chaque calcul, car la portée peut arriver tard. */
-  allowedSortFields: () => string[] | null = () => null;
+  /** Champs de tri à garder parmi ceux du backend, ou null pour tous. */
+  allowedSortFields: (backendFields: string[]) => string[] | null = () => null;
 
   getConfigurationSortOptions(searchConfig: SearchConfig): SortOptions[] {
-    const allowed = this.allowedSortFields();
     const allOptions = super.getConfigurationSortOptions(searchConfig);
+    const allowed = this.allowedSortFields(allOptions.map((option) => option.field));
     const filtered = allowed ? allOptions.filter((option) => allowed.includes(option.field)) : allOptions;
     const options = filtered.length > 0 ? filtered : allOptions;
     const preferred = options.find((option) =>

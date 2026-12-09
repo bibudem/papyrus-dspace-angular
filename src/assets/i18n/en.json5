@@ -5015,6 +5015,10 @@
 
   "sorting.person.birthDate.DESC": "Birth Date Descending",
 
+  "sorting.organization.legalName.ASC": "Unit Name Ascending",
+
+  "sorting.organization.legalName.DESC": "Unit Name Descending",
+
   "statistics.title": "Statistics",
 
   "statistics.header": "Statistics for {{ scope }}",

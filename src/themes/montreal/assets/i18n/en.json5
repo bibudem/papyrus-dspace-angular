@@ -986,6 +986,8 @@
   "papyrus.annuaires.browse.persons": "Faculty",
   "papyrus.annuaires.browse.units": "Academic units",
   "papyrus.annuaires.browse.keywords": "Expertise",
+  "sorting.organization.legalName.ASC": "Unit Name Ascending",
+  "sorting.organization.legalName.DESC": "Unit Name Descending",
   "papyrus.annuaires.search-form.placeholder": "Search the directory",
   "papyrus.annuaires.directory-search.placeholder": "Search for a person, an area of expertise...",
   "papyrus.annuaires.directory-search.tooltip": "Search the Research Profiles Directory",
