@@ -20,13 +20,18 @@
              [attr.aria-expanded]="isDropdownOpen">
             {{ 'papyrus.menu.principale.deposer' | translate }}
           </a>
-          <div class="dropdown-menu" [class.show]="isDropdownOpen">
-            <a class="dropdown-item" href="https://depot-libre-acces.bib.umontreal.ca/" target="_blank">
-              {{ 'papyrus.menu.principale.articles_publications' | translate }}
-            </a>
-            <a class="dropdown-item" href="https://umontreal.scholaris.ca/mydspace?configuration=workspace" target="_blank">
-              {{ 'papyrus.menu.principale.theses_memoires' | translate }}
-            </a>
+          <div class="dropdown-menu nav-dropdown-menu m-0 shadow-none border-top-0 px-3 px-md-0 pt-0 pt-md-1"
+               [class.show]="isDropdownOpen" role="menu">
+            <div class="text-nowrap" role="presentation">
+              <a class="ds-menu-item" role="menuitem" href="https://depot-libre-acces.bib.umontreal.ca/" target="_blank">
+                {{ 'papyrus.menu.principale.articles_publications' | translate }}
+              </a>
+            </div>
+            <div class="text-nowrap" role="presentation">
+              <a class="ds-menu-item" role="menuitem" href="https://umontreal.scholaris.ca/mydspace?configuration=workspace" target="_blank">
+                {{ 'papyrus.menu.principale.theses_memoires' | translate }}
+              </a>
+            </div>
           </div>
         </li>
         <!-- Statistiques -->

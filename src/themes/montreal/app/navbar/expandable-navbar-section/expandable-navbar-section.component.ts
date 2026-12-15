@@ -11,6 +11,7 @@ import {
   RouterLinkActive,
 } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { first } from 'rxjs/operators';
 
 import { ExpandableNavbarSectionComponent as BaseComponent } from '../../../../../app/navbar/expandable-navbar-section/expandable-navbar-section.component';
 import { slide } from '../../../../../app/shared/animations/slide';
@@ -47,6 +48,15 @@ export class ExpandableNavbarSectionComponent extends BaseComponent implements O
     // Ouverture au toucher plutôt qu'au survol jusqu'à 991 px, comme le menu
     this.isMobile$ = this.windowService.isUpTo(WidthCategory.MD);
     super.ngOnInit();
+  }
+
+  /** Sur mobile, le sous-menu reste ouvert jusqu'au prochain toucher, comme « Déposer ». */
+  onHoverOutside(event: Event): void {
+    this.isMobile$.pipe(first()).subscribe((isMobile) => {
+      if (!isMobile) {
+        this.deactivateSection(event, false);
+      }
+    });
   }
 
   get isBrowseSection(): boolean {

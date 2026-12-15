@@ -180,6 +180,21 @@ ngb-tooltip-window > .tooltip-inner > .text-muted {
   padding: 5px 10px 5px 10px;
 }
 
+// Flèche de « Parcourir » identique à celle de « Déposer » (flèche Bootstrap collée au texte)
+a.ds-menu-toggler-wrapper {
+  column-gap: 0;
+  padding-right: 10px;
+  @include caret();
+
+  .ds-menu-item {
+    padding-right: 0;
+  }
+
+  .toggle-menu-icon {
+    display: none;
+  }
+}
+
 .alert-info {
   color: $darkgreen;
   background-color: #EEF4F7;
@@ -198,6 +213,60 @@ ngb-tooltip-window > .tooltip-inner > .text-muted {
 
 .nav-udem a {
   margin-right: 20px !important;
+}
+
+// Menu principal placé dans l'en-tête : sur sa propre ligne en bandeau pleine largeur,
+// puis entre le logo et la recherche à partir de 1400 px.
+.header-bar > .header-navbar {
+  order: 1;
+  flex: 0 0 100%;
+  margin-bottom: -0.5rem; // annule le padding-bottom de .header-bar sous le bandeau
+
+  // Fond étendu à toute la largeur sans couper les sous-menus ni créer de défilement horizontal
+  nav.navbar-container {
+    border-image-source: conic-gradient(#EEF4F7 0 0);
+    border-image-slice: 0 fill;
+    border-image-outset: 0 100vmax;
+  }
+
+  .container {
+    max-width: none;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @include media-breakpoint-up(xxl) {
+    order: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 0 0 2rem;
+
+    nav.navbar-container {
+      background: transparent;
+      border-image: none;
+      height: auto;
+      min-height: 0;
+    }
+
+    .container {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .navbar-navigation {
+      flex-wrap: nowrap;
+      justify-content: safe center;
+      column-gap: 1.25rem;
+
+      > * {
+        margin-top: 0 !important;
+      }
+    }
+
+    .nav-udem a {
+      margin-right: 0 !important;
+    }
+  }
 }
 
 
