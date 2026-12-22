@@ -11,8 +11,8 @@ export function getDirectoryUuid(appConfig: AppConfig): string | undefined {
   return theme?.uuid;
 }
 
-/** Page du Répertoire, ou null si le thème annuaires n'est pas configuré. */
+/** Onglet Recherche du Répertoire, ou null si le thème annuaires n'est pas configuré. */
 export function getDirectoryRoute(appConfig: AppConfig): string | null {
   const uuid = getDirectoryUuid(appConfig);
-  return uuid ? getCommunityPageRoute(uuid) : null;
+  return uuid ? `${getCommunityPageRoute(uuid)}/search` : null;
 }
